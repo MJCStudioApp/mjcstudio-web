@@ -53,6 +53,7 @@ html[data-lang=es] [data-l=es],html[data-lang=en] [data-l=en],html[data-lang=fr]
 .shots img{flex:0 0 auto;width:min(46%,270px);min-width:150px;height:auto;border-radius:22px;border:6px solid var(--navy);box-shadow:0 8px 20px rgba(31,42,85,.18);scroll-snap-align:start}
 .appsec h3{margin:14px 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ggrp{display:grid;gap:4px;margin:6px 0 10px}.gg h4{margin:8px 0 0;font-size:.95rem;color:var(--ink)}.gg .chips{margin:6px 0 0}
 .chips span{background:#fde9d6;color:#7a2d0c;border-radius:999px;padding:4px 12px;font-weight:600;font-size:.9rem}
 .note{color:var(--muted);font-size:.95rem;margin-top:12px}
 .rota-ico{width:1.4em;height:1.4em;vertical-align:-.35em;margin-right:2px}

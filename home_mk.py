@@ -18,6 +18,7 @@ def block(t, lg):
         return (f'<div class="store"><h3>📱 {b["h"]}</h3><p>{b["p"]}</p>'
                 f'<div class="cta"><a class="btn {cls}" href="https://apps.apple.com/{cc}/app/id{aid}" rel="noopener">{b["b"]}</a></div></div>')
     chips = lambda items: '<div class="chips">' + ''.join(f'<span>{c}</span>' for c in items) + '</div>'
+    groups = lambda gs: '<div class="ggrp">' + ''.join(f'<div class="gg"><h4>{h}</h4>{chips(c)}</div>' for h, c in gs) + '</div>'  # 6.28: juegos por tipo, como en la app
     return f'''<section class="hero">
 <h1>{t['h1']}</h1>
 <p class="lead">{t['lead']}</p>
@@ -32,7 +33,7 @@ def block(t, lg):
 {feats(t['r_f'])}
 {shots(('ron-inicio', t['r_a1']), ('ron-rapido', t['r_aq']), ('ron-verdad', t['r_a3']), ('ron-abecedario', t['r_a2']))}
 <h3>{t['r_gh']}</h3>
-{chips(t['r_g'])}
+{groups(t['r_gg'])}
 <p class="note">{t['r_n']}</p>
 <p class="note">{ROTA} {ORIGIN[lg]}</p>
 <p class="note">{FOLLOW[lg]['r']} <a href="https://x.com/Rondalia" rel="noopener">𝕏 @Rondalia</a> · <a href="https://www.instagram.com/rondalia.app/" rel="noopener">📷 rondalia.app</a></p>
@@ -364,5 +365,21 @@ for _lg, (_h, _d, _alt, _new) in QUICK627.items():
     assert any(f[1].startswith(_new) for f in _t['r_f']), 'sin «Nuevo» anterior: ' + _lg
     _t['r_f'] = [('⚡', _h, _d)] + [(i, h[len(_new):] if h.startswith(_new) else h, x) for i, h, x in _t['r_f']]
     _t['r_aq'] = _alt
+
+# 6.28: la lista de juegos, agrupada por tipo como en la app (Inicio, «Elegir juego», Ayuda):
+# cuatro grupos con puntos y el de charla, sin puntos. Mismo orden y nombres que hg10() en rondalia/src/_body.html
+IDS628 = ['trivial', 'tabu', 'rosca', 'mimica', 'band', 'calc', 'num', 'meta', 'letra', 'pal', 'adi', 'elegir', 'impostor', 'pref', 'conocer', 'hist', 'code', 'ndb']  # orden de r_g
+GRP628 = [('know', ['trivial', 'band', 'rosca', 'ndb']), ('word', ['tabu', 'letra', 'pal', 'adi']), ('num', ['calc', 'num', 'meta']),
+          ('act', ['mimica', 'impostor', 'elegir', 'code']), ('talk', ['pref', 'conocer', 'hist'])]
+GT628 = {'es': {'know': '🧠 Saber cosas', 'word': '🔤 Palabras', 'num': '🔢 Números', 'act': '🎭 Actuar y adivinar', 'talk': '💬 Charlar y conocernos · sin puntos'},
+         'en': {'know': '🧠 Trivia', 'word': '🔤 Words', 'num': '🔢 Numbers', 'act': '🎭 Act and guess', 'talk': '💬 Chat and get to know each other · no points'},
+         'fr': {'know': '🧠 Culture générale', 'word': '🔤 Mots', 'num': '🔢 Nombres', 'act': '🎭 Mimer et deviner', 'talk': '💬 Discuter et mieux se connaître · sans points'},
+         'de': {'know': '🧠 Wissen', 'word': '🔤 Wörter', 'num': '🔢 Zahlen', 'act': '🎭 Darstellen und raten', 'talk': '💬 Plaudern und kennenlernen · ohne Punkte'},
+         'pt': {'know': '🧠 Saber coisas', 'word': '🔤 Palavras', 'num': '🔢 Números', 'act': '🎭 Representar e adivinhar', 'talk': '💬 Conversar e conhecermo-nos · sem pontos'}}
+for _lg, _t in T.items():
+    assert len(_t['r_g']) == len(IDS628), 'juegos: ' + _lg
+    _by = dict(zip(IDS628, _t['r_g']))
+    _t['r_gg'] = [(GT628[_lg][k], [_by[i] for i in ids]) for k, ids in GRP628]
+    assert sorted(sum((ids for _, ids in GRP628), [])) == sorted(IDS628)
 
 home = {l: block(T[l], l) for l in T}
