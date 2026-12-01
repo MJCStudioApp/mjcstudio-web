@@ -368,4 +368,17 @@ for _lg, _t in T.items():
     _t['r_gg'] = [(GT628[_lg][k], [_by[i] for i in ids]) for k, ids in GRP628]
     assert sorted(sum((ids for _, ids in GRP628), [])) == sorted(IDS628)
 
+# 6.29: ruta de mega retos (primero en la lista); el modo rápido deja de anunciarse como nuevo
+MEGA629 = {
+ 'es': ('Nuevo: ruta de mega retos', 'Siete etapas contra el reloj para jugar a solas: cada una se abre al superar la anterior y puedes repetirla para mejorar tu marca. Sin rachas que castigan ni cuentas atrás falsas.', 'Nuevo: '),
+ 'en': ('New: mega challenge route', 'Seven stages against the clock to play solo: each one opens when you clear the previous one, and you can replay it to beat your best. No punishing streaks, no fake countdowns.', 'New: '),
+ 'fr': ('Nouveau : route des méga-défis', 'Sept étapes contre la montre pour jouer en solo : chacune s’ouvre quand on réussit la précédente et peut être rejouée pour battre son record. Sans séries qui punissent ni faux comptes à rebours.', 'Nouveau : '),
+ 'de': ('Neu: Route der Mega-Aufgaben', 'Sieben Etappen gegen die Uhr zum Alleinspielen: Jede öffnet sich, wenn du die vorige schaffst, und lässt sich wiederholen, um deine Bestzeit zu verbessern. Ohne bestrafende Serien und falsche Countdowns.', 'Neu: '),
+ 'pt': ('Novo: rota de mega desafios', 'Sete etapas contra o relógio para jogar sozinho: cada uma abre ao superar a anterior e pode repetir-se para melhorar a tua marca. Sem sequências que castigam nem contagens decrescentes falsas.', 'Novo: '),
+}
+for _lg, (_h, _d, _new) in MEGA629.items():
+    _t = T[_lg]
+    assert _t['r_f'][0][1].startswith(_new), 'sin «Nuevo» anterior: ' + _lg
+    _t['r_f'] = [('🏁', _h, _d)] + [(i, h[len(_new):] if (h.startswith(_new) and n == 0) else h, x) for n, (i, h, x) in enumerate(_t['r_f'])]
+
 home = {l: block(T[l], l) for l in T}
