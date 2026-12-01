@@ -6,17 +6,12 @@ ROTA = '<svg class="rota-ico" viewBox="0 0 512 512" width="22" height="22" aria-
 def block(t, lg):
     shots = lambda *p: '<div class="shots">' + ''.join(f'<img src="img/{a}-{lg}.jpg" alt="{alt}" loading="lazy" width="270" height="436">' for a, alt in p) + '</div>'
     feats = lambda items: '<div class="feats">' + ''.join(f'<div class="feat"><span class="fi">{i}</span><div><strong>{h}</strong><br>{d}</div></div>' for i, h, d in items) + '</div>'
-    def beta(app, mail, cls):
-        b = BETA[lg]
-        return (f'<div class="beta"><h3>🧪 {b["h"]}</h3><p>{b["p"].format(mail=f'<a href="mailto:{mail}">{mail}</a>')}</p>'
-                f'<div class="cta"><a class="btn {cls}" href="https://play.google.com/store/apps/details?id=com.mjcstudio.{app}" rel="noopener">{b["and"]}</a>'
-                f'<a class="btn ghost" href="https://play.google.com/apps/testing/com.mjcstudio.{app}" rel="noopener">{b["web"]}</a></div>'
-                f'<p class="small">{b["n"]}</p></div>')
-    def store(aid, cls):
+    def store(app, aid, cls):  # 1/12/2026: las dos apps, en producción en Google Play y en la App Store (fuera la beta)
         b = STORE[lg]
         cc = {'es': 'es', 'en': 'us', 'fr': 'fr', 'de': 'de', 'pt': 'pt'}[lg]
         return (f'<div class="store"><h3>📱 {b["h"]}</h3><p>{b["p"]}</p>'
-                f'<div class="cta"><a class="btn {cls}" href="https://apps.apple.com/{cc}/app/id{aid}" rel="noopener">{b["b"]}</a></div></div>')
+                f'<div class="cta"><a class="btn {cls}" href="https://play.google.com/store/apps/details?id=com.mjcstudio.{app}" rel="noopener">{b["gp"]}</a>'
+                f'<a class="btn {cls}" href="https://apps.apple.com/{cc}/app/id{aid}" rel="noopener">{b["b"]}</a></div></div>')
     chips = lambda items: '<div class="chips">' + ''.join(f'<span>{c}</span>' for c in items) + '</div>'
     groups = lambda gs: '<div class="ggrp">' + ''.join(f'<div class="gg"><h4>{h}</h4>{chips(c)}</div>' for h, c in gs) + '</div>'  # 6.28: juegos por tipo, como en la app
     return f'''<section class="hero">
@@ -37,8 +32,7 @@ def block(t, lg):
 <p class="note">{t['r_n']}</p>
 <p class="note">{ROTA} {ORIGIN[lg]}</p>
 <p class="note">{FOLLOW[lg]['r']} <a href="https://x.com/Rondalia" rel="noopener">𝕏 @Rondalia</a> · <a href="https://www.instagram.com/rondalia.app/" rel="noopener">📷 rondalia.app</a></p>
-{store('6829351479', 'r')}
-{beta('rondalia', 'rondalia@mjcstudio.com', 'r')}
+{store('rondalia', '6829351479', 'r')}
 </section>
 
 <section class="appsec" id="lexpedition-{lg}">
@@ -48,8 +42,7 @@ def block(t, lg):
 {feats(t['l_f'])}
 {shots(('lex-usuarios', t['l_a3']), ('lex-carta', t['l_a1']), ('lex-progreso', t['l_a2']))}
 <p class="note">{t['l_n']}</p>
-{store('6829351766', 'l')}
-{beta('lexpedition', 'lexpedition@mjcstudio.com', 'l')}
+{store('lexpedition', '6829351766', 'l')}
 </section>
 
 <section class="promise">
@@ -91,20 +84,13 @@ IDEA = {
 }
 
 STORE = {
- 'es': dict(h='Descárgala en iPhone y iPad', p='Ya está en la App Store: gratis y completa, sin anuncios.', b='Descargar en la App Store'),
- 'en': dict(h='Get it on iPhone and iPad', p='Now on the App Store: free and complete, with no ads.', b='Download on the App Store'),
- 'fr': dict(h='Télécharge-la sur iPhone et iPad', p="Disponible sur l'App Store : gratuite et complète, sans pub.", b="Télécharger sur l'App Store"),
- 'de': dict(h='Lade sie auf iPhone und iPad', p='Jetzt im App Store: kostenlos und komplett, ohne Werbung.', b='Im App Store laden'),
- 'pt': dict(h='Descarrega-a no iPhone e iPad', p='Já está na App Store: grátis e completa, sem anúncios.', b='Descarregar na App Store'),
+ 'es': dict(h='Descárgala gratis', p='En Google Play para Android y en la App Store para iPhone y iPad: completa y sin anuncios.', gp='Descargar en Google Play', b='Descargar en la App Store'),
+ 'en': dict(h='Download it for free', p='On Google Play for Android and on the App Store for iPhone and iPad: complete, with no ads.', gp='Get it on Google Play', b='Download on the App Store'),
+ 'fr': dict(h='Télécharge-la gratuitement', p="Sur Google Play pour Android et sur l'App Store pour iPhone et iPad : complète et sans pub.", gp='Disponible sur Google Play', b="Télécharger sur l'App Store"),
+ 'de': dict(h='Kostenlos herunterladen', p='Bei Google Play für Android und im App Store für iPhone und iPad: komplett und ohne Werbung.', gp='Jetzt bei Google Play', b='Im App Store laden'),
+ 'pt': dict(h='Descarrega-a grátis', p='No Google Play para Android e na App Store para iPhone e iPad: completa e sem anúncios.', gp='Disponível no Google Play', b='Descarregar na App Store'),
 }
 
-BETA = {
- 'es': dict(h='Prueba la beta en Android', p='Estamos en prueba cerrada en Google Play. 1) Escríbenos a {mail} con el Gmail que usas en tu móvil Android y te añadimos. 2) Únete con uno de estos enlaces y descárgala.', **{'and': 'Unirse desde el móvil Android', 'web': 'Unirse desde la web'}, n='Solo para móviles Android con Google Play. Usa la misma cuenta de Gmail que nos diste.'),
- 'en': dict(h='Try the beta on Android', p="We're in a closed test on Google Play. 1) Email {mail} with the Gmail you use on your Android phone and we'll add you. 2) Join with one of these links and download it.", **{'and': 'Join on your Android phone', 'web': 'Join on the web'}, n='Android phones with Google Play only. Use the same Gmail account you gave us.'),
- 'fr': dict(h='Teste la bêta sur Android', p="Nous sommes en test fermé sur Google Play. 1) Écris-nous à {mail} avec le Gmail de ton téléphone Android et nous t'ajoutons. 2) Rejoins le test avec l'un de ces liens et télécharge l'appli.", **{'and': 'Rejoindre sur Android', 'web': 'Rejoindre sur le web'}, n='Uniquement pour les téléphones Android avec Google Play. Utilise le même compte Gmail.'),
- 'de': dict(h='Teste die Beta auf Android', p='Wir sind im geschlossenen Test bei Google Play. 1) Schreib uns an {mail} mit dem Gmail-Konto deines Android-Handys, dann fügen wir dich hinzu. 2) Tritt über einen dieser Links bei und lade die App herunter.', **{'and': 'Auf dem Android-Handy beitreten', 'web': 'Im Web beitreten'}, n='Nur für Android-Handys mit Google Play. Verwende dasselbe Gmail-Konto.'),
- 'pt': dict(h='Experimenta a beta no Android', p='Estamos em teste fechado no Google Play. 1) Escreve-nos para {mail} com o Gmail que usas no teu telemóvel Android e adicionamos-te. 2) Junta-te com uma destas ligações e descarrega a app.', **{'and': 'Juntar-me no telemóvel Android', 'web': 'Juntar-me na web'}, n='Só para telemóveis Android com Google Play. Usa a mesma conta Gmail que nos deste.'),
-}
 
 T = {}
 T['es'] = dict(
