@@ -26,7 +26,7 @@ def block(t, lg):
 <h3 class="modes-h">{t['r_mh']}</h3>
 <div class="modes">{feats(t['r_m'])}</div>
 {feats(t['r_f'])}
-{shots(('ron-inicio', t['r_a1']), ('ron-rapido', t['r_aq']), ('ron-verdad', t['r_a3']), ('ron-abecedario', t['r_a2']))}
+{shots(('ron-inicio', t['r_a1']), ('ron-rapido', t['r_aq']), ('ron-verdad', t['r_a3']), ('ron-ojo', t['r_a2']))}
 <h3>{t['r_gh']}</h3>
 {groups(t['r_gg'])}
 <p class="note">{t['r_n']}</p>
@@ -380,5 +380,24 @@ for _lg, (_h, _d, _new) in MEGA629.items():
     _t = T[_lg]
     assert _t['r_f'][0][1].startswith(_new), 'sin «Nuevo» anterior: ' + _lg
     _t['r_f'] = [('🏁', _h, _d)] + [(i, h[len(_new):] if (h.startswith(_new) and n == 0) else h, x) for n, (i, h, x) in enumerate(_t['r_f'])]
+
+# 6.30: tres juegos nuevos (¿Paras o arriesgas? y el grupo Memoria), «más de 20» y captura de Ojo de lince
+NEW630 = {
+ 'es': ('Nuevo: tres juegos más', '¿Paras o arriesgas?: toca las respuestas correctas y plántate antes de fallar. Y en el grupo Memoria, Rastro de luz (recuerda las luces) y Ojo de lince (¿qué ha cambiado?).', 'Nuevo: ', ['✋ ¿Paras o arriesgas?', '💡 Rastro de luz', '🔎 Ojo de lince'], '👀 Memoria', 'Ojo de lince en Rondalia: encuentra lo que ha cambiado', ('Más de 15 juegos', 'Más de 20 juegos')),
+ 'en': ('New: three more games', 'Stick or Risk?: tap the right answers and stop before you miss. And in the Memory group, Glow Path (remember the lights) and Spot the Change (what has changed?).', 'New: ', ['✋ Stick or Risk?', '💡 Glow Path', '🔎 Spot the Change'], '👀 Memory', 'Spot the Change in Rondalia: find what has changed', ('More than 15 games', 'More than 20 games')),
+ 'fr': ('Nouveau : trois jeux de plus', 'Tu t’arrêtes ? : touche les bonnes réponses et arrête-toi avant l’erreur. Et dans le groupe Mémoire, Piste lumineuse (retiens les lumières) et Œil de lynx (qu’est-ce qui a changé ?).', 'Nouveau : ', ['✋ Tu t’arrêtes ?', '💡 Piste lumineuse', '🔎 Œil de lynx'], '👀 Mémoire', 'Œil de lynx dans Rondalia : trouve ce qui a changé', ('Plus de 15 jeux', 'Plus de 20 jeux')),
+ 'de': ('Neu: drei weitere Spiele', 'Stopp oder weiter?: Tippe die richtigen Antworten an und hör rechtzeitig auf. Und in der Gruppe Gedächtnis: Lichtspur (merk dir die Lichter) und Scharfer Blick (was hat sich verändert?).', 'Neu: ', ['✋ Stopp oder weiter?', '💡 Lichtspur', '🔎 Scharfer Blick'], '👀 Gedächtnis', 'Scharfer Blick in Rondalia: Finde, was sich verändert hat', ('Über 15 Spiele', 'Über 20 Spiele')),
+ 'pt': ('Novo: mais três jogos', 'Paras ou arriscas?: toca nas respostas certas e para antes de errares. E no grupo Memória, Rasto de luz (lembra-te das luzes) e Olho de lince (o que mudou?).', 'Novo: ', ['✋ Paras ou arriscas?', '💡 Rasto de luz', '🔎 Olho de lince'], '👀 Memória', 'Olho de lince na Rondalia: descobre o que mudou', ('Mais de 15 jogos', 'Mais de 20 jogos')),
+}
+for _lg, (_h, _d, _new, _chips, _mem, _alt, (_a, _b)) in NEW630.items():
+    _t = T[_lg]
+    assert _t['r_f'][0][1].startswith(_new), 'sin «Nuevo» anterior: ' + _lg
+    assert any(h.startswith(_a) for i, h, x in _t['r_f']), 'sin cifra: ' + _lg
+    _t['r_f'] = [('👀', _h, _d)] + [(i, (h[len(_new):][:1].upper() + h[len(_new)+1:] if n == 0 else h).replace(_a, _b), x) for n, (i, h, x) in enumerate(_t['r_f'])]
+    _gg = list(_t['r_gg'])
+    _gg[0] = (_gg[0][0], _gg[0][1] + [_chips[0]])
+    _gg.insert(4, (_mem, _chips[1:]))  # tras «Actuar y adivinar», como en la app
+    _t['r_gg'] = _gg
+    _t['r_a2'] = _alt
 
 home = {l: block(T[l], l) for l in T}
