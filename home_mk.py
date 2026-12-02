@@ -400,4 +400,7 @@ for _lg, (_h, _d, _new, _chips, _mem, _alt, (_a, _b)) in NEW630.items():
     _t['r_gg'] = _gg
     _t['r_a2'] = _alt
 
+for _t in T.values():
+    _t['r_f'] = [(i, h[:1].upper() + h[1:], x) for i, h, x in _t['r_f']]
+
 home = {l: block(T[l], l) for l in T}
