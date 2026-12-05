@@ -61,7 +61,7 @@ html[data-lang=es] [data-l=es],html[data-lang=en] [data-l=en],html[data-lang=fr]
 
 .btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:none}
 .idea{text-align:center}.idea .cta{justify-content:center}
-a[href^="https://x.com"],a[href^="https://www.instagram.com"]{white-space:nowrap}
+a[href^="https://x.com"],a[href^="https://www.instagram.com"],a[href^="https://www.tiktok.com"]{white-space:nowrap}
 
 .store{margin:18px 0 4px;padding:14px 16px;border:2px solid #c9d3e6;border-radius:16px;background:#fff}
 .store h3{margin:0 0 6px}.store p{margin:6px 0}.store .btn{min-height:44px;line-height:1.3}
