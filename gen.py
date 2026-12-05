@@ -2,8 +2,8 @@
 import os
 OUT = os.path.join(os.path.dirname(__file__), 'docs')
 LANGS = ['es', 'en', 'fr', 'de', 'pt']
-UPDATED = {'es': 'Última actualización: 18 de noviembre de 2026', 'en': 'Last updated: 18 November 2026',
-           'fr': 'Dernière mise à jour : 18 novembre 2026', 'de': 'Letzte Aktualisierung: 18. November 2026', 'pt': 'Última atualização: 18 de novembro de 2026'}
+UPDATED = {'es': 'Última actualización: 5 de diciembre de 2026', 'en': 'Last updated: 5 December 2026',
+           'fr': 'Dernière mise à jour : 5 décembre 2026', 'de': 'Letzte Aktualisierung: 5. Dezember 2026', 'pt': 'Última atualização: 5 de dezembro de 2026'}
 MENU = {'home': {'es': 'Inicio', 'en': 'Home', 'fr': 'Accueil', 'de': 'Start', 'pt': 'Início'},
         'priv': {'es': 'Privacidad', 'en': 'Privacy', 'fr': 'Confidentialité', 'de': 'Datenschutz', 'pt': 'Privacidade'},
         'sup': {'es': 'Soporte', 'en': 'Support', 'fr': 'Assistance', 'de': 'Support', 'pt': 'Apoio'}}
@@ -104,7 +104,7 @@ priv = {
 <h2>2. Qué datos tratamos</h2>
 <ul>
 <li><strong>Ninguno en nuestros servidores.</strong> Las apps no tienen cuentas ni registro y no envían información a MJCStudio ni a terceros.</li>
-<li><strong>Datos guardados solo en tu dispositivo:</strong> los nombres o apodos que escribas para los jugadores o perfiles (y, si lo indicas, su año de nacimiento para ajustar la dificultad), puntuaciones, progreso, ajustes (idioma, tema, sonido) y si has desbloqueado la versión completa. Se guardan en la memoria local de la app y nunca salen del móvil o tableta. Puedes borrarlos desde los ajustes de la app o desinstalándola.</li>
+<li><strong>Datos guardados solo en tu dispositivo:</strong> los nombres o apodos que escribas para los jugadores o perfiles (y, si lo indicas, su año de nacimiento para ajustar la dificultad), puntuaciones, progreso, ajustes (idioma, tema, sonido) y qué compras has desbloqueado. Se guardan en la memoria local de la app y nunca salen del móvil o tableta. Puedes borrarlos desde los ajustes de la app o desinstalándola.</li>
 <li><strong>Sin publicidad, sin analítica y sin seguimiento.</strong> No usamos cookies, identificadores publicitarios ni servicios de estadísticas. El único componente de terceros es el sistema de compras de la tienda (Google Play Billing o StoreKit de Apple).</li>
 <li><strong>Permisos:</strong> las apps no piden acceso a la cámara, el micrófono, la ubicación, los contactos ni las fotos.</li>
 </ul>
@@ -128,7 +128,7 @@ priv = {
 <h2>2. What data we process</h2>
 <ul>
 <li><strong>None on our servers.</strong> The apps have no accounts or sign-up and send no information to MJCStudio or to third parties.</li>
-<li><strong>Data stored only on your device:</strong> the names or nicknames you type for players or profiles (and, if you add it, their birth year to adjust difficulty), scores, progress, settings (language, theme, sound) and whether you have unlocked the full version. They are kept in the app's local storage and never leave your phone or tablet. You can delete them from the app settings or by uninstalling the app.</li>
+<li><strong>Data stored only on your device:</strong> the names or nicknames you type for players or profiles (and, if you add it, their birth year to adjust difficulty), scores, progress, settings (language, theme, sound) and which purchases you have unlocked. They are kept in the app's local storage and never leave your phone or tablet. You can delete them from the app settings or by uninstalling the app.</li>
 <li><strong>No ads, no analytics and no tracking.</strong> We use no cookies, advertising identifiers or statistics services. The only third-party component is the store's purchase system (Google Play Billing or Apple StoreKit).</li>
 <li><strong>Permissions:</strong> the apps do not ask for access to your camera, microphone, location, contacts or photos.</li>
 </ul>
@@ -152,7 +152,7 @@ priv = {
 <h2>2. Données traitées</h2>
 <ul>
 <li><strong>Aucune sur nos serveurs.</strong> Les applis n'ont ni compte ni inscription et n'envoient aucune information à MJCStudio ni à des tiers.</li>
-<li><strong>Données enregistrées uniquement sur ton appareil :</strong> les noms ou pseudos saisis pour les joueurs ou profils (et, si tu l'indiques, leur année de naissance pour adapter la difficulté), les scores, la progression, les réglages (langue, thème, son) et le déblocage éventuel de la version complète. Ils restent dans le stockage local de l'appli et ne quittent jamais ton téléphone ou ta tablette. Tu peux les effacer depuis les réglages de l'appli ou en la désinstallant.</li>
+<li><strong>Données enregistrées uniquement sur ton appareil :</strong> les noms ou pseudos saisis pour les joueurs ou profils (et, si tu l'indiques, leur année de naissance pour adapter la difficulté), les scores, la progression, les réglages (langue, thème, son) et les achats que tu as débloqués. Ils restent dans le stockage local de l'appli et ne quittent jamais ton téléphone ou ta tablette. Tu peux les effacer depuis les réglages de l'appli ou en la désinstallant.</li>
 <li><strong>Ni publicité, ni statistiques, ni suivi.</strong> Pas de cookies, d'identifiants publicitaires ni de services d'analyse. Le seul composant tiers est le système d'achat de la boutique (Google Play Billing ou StoreKit d'Apple).</li>
 <li><strong>Autorisations :</strong> les applis ne demandent pas l'accès à l'appareil photo, au micro, à la localisation, aux contacts ni aux photos.</li>
 </ul>
@@ -176,7 +176,7 @@ priv = {
 <h2>2. Welche Daten verarbeitet werden</h2>
 <ul>
 <li><strong>Keine auf unseren Servern.</strong> Die Apps haben kein Konto und keine Anmeldung und senden keine Informationen an MJCStudio oder Dritte.</li>
-<li><strong>Nur auf deinem Gerät gespeicherte Daten:</strong> die Namen oder Spitznamen, die du für Spieler oder Profile eingibst (und, falls angegeben, ihr Geburtsjahr für den Schwierigkeitsgrad), Punkte, Fortschritt, Einstellungen (Sprache, Design, Ton) und ob du die Vollversion freigeschaltet hast. Sie liegen im lokalen Speicher der App und verlassen dein Handy oder Tablet nie. Du kannst sie in den Einstellungen der App oder durch Deinstallieren löschen.</li>
+<li><strong>Nur auf deinem Gerät gespeicherte Daten:</strong> die Namen oder Spitznamen, die du für Spieler oder Profile eingibst (und, falls angegeben, ihr Geburtsjahr für den Schwierigkeitsgrad), Punkte, Fortschritt, Einstellungen (Sprache, Design, Ton) und welche Käufe du freigeschaltet hast. Sie liegen im lokalen Speicher der App und verlassen dein Handy oder Tablet nie. Du kannst sie in den Einstellungen der App oder durch Deinstallieren löschen.</li>
 <li><strong>Keine Werbung, keine Analyse und kein Tracking.</strong> Keine Cookies, keine Werbe-IDs und keine Statistikdienste. Einziger Drittanbieter-Baustein ist das Kaufsystem des Stores (Google Play Billing oder StoreKit von Apple).</li>
 <li><strong>Berechtigungen:</strong> Die Apps fragen nicht nach Zugriff auf Kamera, Mikrofon, Standort, Kontakte oder Fotos.</li>
 </ul>
@@ -200,7 +200,7 @@ priv = {
 <h2>2. Que dados tratamos</h2>
 <ul>
 <li><strong>Nenhum nos nossos servidores.</strong> As apps não têm contas nem registo e não enviam informação à MJCStudio nem a terceiros.</li>
-<li><strong>Dados guardados apenas no teu dispositivo:</strong> os nomes ou alcunhas que escreves para os jogadores ou perfis (e, se o indicares, o ano de nascimento para ajustar a dificuldade), pontuações, progresso, definições (idioma, tema, som) e se desbloqueaste a versão completa. Ficam na memória local da app e nunca saem do telemóvel ou tablet. Podes apagá-los nas definições da app ou desinstalando-a.</li>
+<li><strong>Dados guardados apenas no teu dispositivo:</strong> os nomes ou alcunhas que escreves para os jogadores ou perfis (e, se o indicares, o ano de nascimento para ajustar a dificuldade), pontuações, progresso, definições (idioma, tema, som) e que compras desbloqueaste. Ficam na memória local da app e nunca saem do telemóvel ou tablet. Podes apagá-los nas definições da app ou desinstalando-a.</li>
 <li><strong>Sem publicidade, sem análise e sem seguimento.</strong> Não usamos cookies, identificadores publicitários nem serviços de estatísticas. O único componente de terceiros é o sistema de compras da loja (Google Play Billing ou StoreKit da Apple).</li>
 <li><strong>Permissões:</strong> as apps não pedem acesso à câmara, ao microfone, à localização, aos contactos nem às fotografias.</li>
 </ul>
