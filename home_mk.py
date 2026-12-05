@@ -129,7 +129,7 @@ T['es'] = dict(
  l_a1='Carta de navegación de Lexpedition', l_a2='Progreso, rango y récords en Lexpedition',
  l_n='Para cualquier edad: desde niños que preparan su primer certificado hasta adultos. Funciona en móvil y tableta, con varios perfiles en el mismo dispositivo.',
  c_h='Características',
- c=['Sin anuncios.', 'Sin cuentas ni registro.', 'Funcionan sin conexión: sin datos móviles ni cobertura.', 'Para móvil y tableta: Android, iPhone y iPad.', 'No recogemos datos personales: todo se guarda en tu dispositivo.', 'Aptas para menores: compras y enlaces protegidos con una pregunta para adultos.', 'Compra única opcional, sin suscripciones.'],
+ c=['Sin anuncios.', 'Sin cuentas ni registro.', 'Funcionan sin conexión: sin datos móviles ni cobertura.', 'Para móvil y tableta: Android, iPhone y iPad.', 'No recogemos datos personales: todo se guarda en tu dispositivo.', 'Aptas para menores: compras y enlaces protegidos con una pregunta para adultos.', 'Sin suscripciones: el contenido extra es opcional y se paga una sola vez.'],
  mail='¿Dudas o ideas? Escríbenos a')
 T['en'] = dict(
  h1='Apps to learn and play',
@@ -167,7 +167,7 @@ T['en'] = dict(
  l_a1='Lexpedition sea chart', l_a2='Progress, rank and records in Lexpedition',
  l_n='For every age: from children preparing their first certificate to adults. Works on phones and tablets, with several profiles on the same device.',
  c_h='Features',
- c=['No ads.', 'No accounts or sign-up.', 'They work offline: no mobile data or signal needed.', 'For phones and tablets: Android, iPhone and iPad.', "We don't collect personal data: everything stays on your device.", 'Child-friendly: purchases and links are protected by a question for adults.', 'Optional one-time purchase, no subscriptions.'],
+ c=['No ads.', 'No accounts or sign-up.', 'They work offline: no mobile data or signal needed.', 'For phones and tablets: Android, iPhone and iPad.', "We don't collect personal data: everything stays on your device.", 'Child-friendly: purchases and links are protected by a question for adults.', 'No subscriptions: extra content is optional and paid for once.'],
  mail='Questions or ideas? Write to')
 T['fr'] = dict(
  h1='Des applis pour apprendre et jouer',
@@ -205,7 +205,7 @@ T['fr'] = dict(
  l_a1='Carte marine de Lexpedition', l_a2='Progrès, grade et records dans Lexpedition',
  l_n="Pour tous les âges : des enfants qui préparent leur premier diplôme aux adultes. Fonctionne sur téléphone et tablette, avec plusieurs profils sur le même appareil.",
  c_h='Caractéristiques',
- c=['Pas de publicité.', 'Pas de compte ni d\'inscription.', 'Elles fonctionnent hors connexion : ni données mobiles ni réseau.', 'Pour téléphone et tablette : Android, iPhone et iPad.', 'Aucune donnée personnelle collectée : tout reste sur ton appareil.', 'Adapté aux enfants : achats et liens protégés par une question pour adultes.', 'Achat unique facultatif, sans abonnement.'],
+ c=['Pas de publicité.', 'Pas de compte ni d\'inscription.', 'Elles fonctionnent hors connexion : ni données mobiles ni réseau.', 'Pour téléphone et tablette : Android, iPhone et iPad.', 'Aucune donnée personnelle collectée : tout reste sur ton appareil.', 'Adapté aux enfants : achats et liens protégés par une question pour adultes.', 'Sans abonnement : le contenu en plus est facultatif et se paie une seule fois.'],
  mail='Une question, une idée ? Écris-nous à')
 T['de'] = dict(
  h1='Apps zum Lernen und Spielen',
@@ -243,7 +243,7 @@ T['de'] = dict(
  l_a1='Seekarte in Lexpedition', l_a2='Fortschritt, Rang und Rekorde in Lexpedition',
  l_n='Für jedes Alter: von Kindern vor ihrem ersten Zertifikat bis zu Erwachsenen. Läuft auf Handy und Tablet, mit mehreren Profilen auf einem Gerät.',
  c_h='Funktionen',
- c=['Keine Werbung.', 'Für Handy und Tablet: Android, iPhone und iPad.', 'Kein Konto, keine Anmeldung.', 'Funktionieren offline: ohne mobile Daten und ohne Netz.', 'Wir sammeln keine personenbezogenen Daten: Alles bleibt auf deinem Gerät.', 'Kindgerecht: Käufe und Links sind durch eine Frage für Erwachsene geschützt.', 'Optionaler Einmalkauf, kein Abo.'],
+ c=['Keine Werbung.', 'Für Handy und Tablet: Android, iPhone und iPad.', 'Kein Konto, keine Anmeldung.', 'Funktionieren offline: ohne mobile Daten und ohne Netz.', 'Wir sammeln keine personenbezogenen Daten: Alles bleibt auf deinem Gerät.', 'Kindgerecht: Käufe und Links sind durch eine Frage für Erwachsene geschützt.', 'Kein Abo: Zusatzinhalte sind optional und werden nur einmal bezahlt.'],
  mail='Fragen oder Ideen? Schreib uns an')
 
 T['pt'] = dict(
@@ -282,7 +282,7 @@ T['pt'] = dict(
  l_a1='Carta de navegação da Lexpedition', l_a2='Progresso, posto e recordes na Lexpedition',
  l_n='Para qualquer idade: de crianças que preparam o primeiro certificado a adultos. Funciona no telemóvel e no tablet, com vários perfis no mesmo dispositivo.',
  c_h='Características',
- c=['Sem anúncios.', 'Sem contas nem registo.', 'Funcionam sem ligação: sem dados móveis nem rede.', 'Para telemóvel e tablet: Android, iPhone e iPad.', 'Não recolhemos dados pessoais: tudo fica guardado no teu dispositivo.', 'Adequadas a menores: compras e ligações protegidas com uma pergunta para adultos.', 'Compra única opcional, sem subscrições.'],
+ c=['Sem anúncios.', 'Sem contas nem registo.', 'Funcionam sem ligação: sem dados móveis nem rede.', 'Para telemóvel e tablet: Android, iPhone e iPad.', 'Não recolhemos dados pessoais: tudo fica guardado no teu dispositivo.', 'Adequadas a menores: compras e ligações protegidas com uma pergunta para adultos.', 'Sem subscrições: o conteúdo extra é opcional e paga-se uma só vez.'],
  mail='Dúvidas ou ideias? Escreve-nos para')
 
 

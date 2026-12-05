@@ -64,7 +64,7 @@ home = {
 <div class="app"><img src="img/lexpedition.png" alt=""><div><h3>Lexpedition</h3><p>Aprende el vocabulario difícil de los exámenes de idiomas (niveles A1–C2) navegando en una expedición: verbos con partícula, expresiones y colocaciones.</p><span class="tag">Próximamente en Google Play y App Store</span></div></div>
 </div>
 <h2>Nuestro compromiso</h2>
-<ul><li>Sin anuncios.</li><li>Sin cuentas ni registro.</li><li>No recogemos datos personales: todo se guarda en tu móvil.</li><li>Compra única opcional, sin suscripciones.</li></ul>
+<ul><li>Sin anuncios.</li><li>Sin cuentas ni registro.</li><li>No recogemos datos personales: todo se guarda en tu móvil.</li><li>Sin suscripciones: el contenido extra es opcional y se paga una sola vez.</li></ul>
 <p>¿Dudas o ideas? Escríbenos a <a class="mail" href="mailto:soporte@mjcstudio.com">soporte@mjcstudio.com</a>.</p>''',
 'en': '''<h1>Apps to learn and play</h1>
 <p class="lead">We are MJCStudio, a small independent software and app development studio based in Spain. We make simple, family-friendly apps with no ads and no data collection.</p>
@@ -73,7 +73,7 @@ home = {
 <div class="app"><img src="img/lexpedition.png" alt=""><div><h3>Lexpedition</h3><p>Learn the tricky vocabulary of language exams (levels A1–C2) on a sailing expedition: phrasal verbs, idioms and collocations.</p><span class="tag">Coming soon to Google Play and the App Store</span></div></div>
 </div>
 <h2>Our promise</h2>
-<ul><li>No ads.</li><li>No accounts or sign-up.</li><li>We don't collect personal data: everything stays on your device.</li><li>Optional one-time purchase, no subscriptions.</li></ul>
+<ul><li>No ads.</li><li>No accounts or sign-up.</li><li>We don't collect personal data: everything stays on your device.</li><li>No subscriptions: extra content is optional and paid for once.</li></ul>
 <p>Questions or ideas? Write to <a class="mail" href="mailto:soporte@mjcstudio.com">soporte@mjcstudio.com</a>.</p>''',
 'fr': '''<h1>Des applis pour apprendre et jouer</h1>
 <p class="lead">Nous sommes MJCStudio, un petit studio indépendant de développement de logiciels et d'applications, basé en Espagne. Nous créons des applis simples, sans publicité et sans collecte de données, pour toute la famille.</p>
@@ -82,7 +82,7 @@ home = {
 <div class="app"><img src="img/lexpedition.png" alt=""><div><h3>Lexpedition</h3><p>Apprends le vocabulaire difficile des examens de langues (niveaux A1–C2) au fil d'une expédition en mer : verbes à particule, expressions et collocations.</p><span class="tag">Bientôt sur Google Play et l'App Store</span></div></div>
 </div>
 <h2>Notre engagement</h2>
-<ul><li>Pas de publicité.</li><li>Pas de compte ni d'inscription.</li><li>Aucune donnée personnelle collectée : tout reste sur ton appareil.</li><li>Achat unique facultatif, sans abonnement.</li></ul>
+<ul><li>Pas de publicité.</li><li>Pas de compte ni d'inscription.</li><li>Aucune donnée personnelle collectée : tout reste sur ton appareil.</li><li>Sans abonnement : le contenu en plus est facultatif et se paie une seule fois.</li></ul>
 <p>Une question, une idée ? Écris-nous à <a class="mail" href="mailto:soporte@mjcstudio.com">soporte@mjcstudio.com</a>.</p>''',
 'de': '''<h1>Apps zum Lernen und Spielen</h1>
 <p class="lead">Wir sind MJCStudio, ein kleines unabhängiges Studio für Software- und App-Entwicklung aus Spanien. Wir machen einfache, familienfreundliche Apps ohne Werbung und ohne Datensammlung.</p>
@@ -91,7 +91,7 @@ home = {
 <div class="app"><img src="img/lexpedition.png" alt=""><div><h3>Lexpedition</h3><p>Lerne den schwierigen Wortschatz von Sprachprüfungen (Niveaus A1–C2) auf einer Segelexpedition: Partikelverben, Redewendungen und Kollokationen.</p><span class="tag">Bald bei Google Play und im App Store</span></div></div>
 </div>
 <h2>Unser Versprechen</h2>
-<ul><li>Keine Werbung.</li><li>Kein Konto, keine Anmeldung.</li><li>Wir sammeln keine personenbezogenen Daten: Alles bleibt auf deinem Gerät.</li><li>Optionaler Einmalkauf, kein Abo.</li></ul>
+<ul><li>Keine Werbung.</li><li>Kein Konto, keine Anmeldung.</li><li>Wir sammeln keine personenbezogenen Daten: Alles bleibt auf deinem Gerät.</li><li>Kein Abo: Zusatzinhalte sind optional und werden nur einmal bezahlt.</li></ul>
 <p>Fragen oder Ideen? Schreib uns an <a class="mail" href="mailto:soporte@mjcstudio.com">soporte@mjcstudio.com</a>.</p>'''}
 
 # ---------- PRIVACIDAD ----------
