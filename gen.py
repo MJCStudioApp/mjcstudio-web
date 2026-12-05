@@ -109,7 +109,7 @@ priv = {
 <li><strong>Permisos:</strong> las apps no piden acceso a la cámara, el micrófono, la ubicación, los contactos ni las fotos.</li>
 </ul>
 <h2>3. Compras</h2>
-<p>Las compras dentro de la app (compra única para desbloquear el contenido completo) las gestionan <strong>Google Play</strong> o el <strong>App Store de Apple</strong>. MJCStudio no recibe tus datos de pago; la tienda solo confirma a la app que la compra existe para desbloquear el contenido. Consulta también la política de privacidad de Google o Apple.</p>
+<p>Las compras dentro de la app (compras únicas para desbloquear contenido) las gestionan <strong>Google Play</strong> o el <strong>App Store de Apple</strong>. MJCStudio no recibe tus datos de pago; la tienda solo confirma a la app que la compra existe para desbloquear el contenido. Consulta también la política de privacidad de Google o Apple.</p>
 <h2>4. Si nos escribes</h2>
 <p>Si usas «Escríbenos» o «Enviar comentarios», se abre tu aplicación de correo con un mensaje que puede incluir la versión de la app, el idioma y el modelo del dispositivo, para ayudarnos a resolver el problema. Tú decides si lo envías. Usamos tu dirección de correo y tu mensaje solo para responderte y los borramos cuando ya no son necesarios, o antes si nos lo pides.</p>
 <h2>5. Si compartes una tabla de puntos</h2>
@@ -133,7 +133,7 @@ priv = {
 <li><strong>Permissions:</strong> the apps do not ask for access to your camera, microphone, location, contacts or photos.</li>
 </ul>
 <h2>3. Purchases</h2>
-<p>In-app purchases (a one-time purchase to unlock the full content) are handled by <strong>Google Play</strong> or <strong>Apple's App Store</strong>. MJCStudio never receives your payment details; the store only tells the app that the purchase exists so it can unlock the content. Please also see Google's or Apple's privacy policy.</p>
+<p>In-app purchases (one-time purchases to unlock content) are handled by <strong>Google Play</strong> or <strong>Apple's App Store</strong>. MJCStudio never receives your payment details; the store only tells the app that the purchase exists so it can unlock the content. Please also see Google's or Apple's privacy policy.</p>
 <h2>4. If you write to us</h2>
 <p>If you use "Write to us" or "Send feedback", your email app opens with a message that may include the app version, language and device model, to help us solve the problem. You decide whether to send it. We use your email address and message only to reply and delete them when no longer needed, or sooner if you ask.</p>
 <h2>5. If you share a score table</h2>
@@ -157,7 +157,7 @@ priv = {
 <li><strong>Autorisations :</strong> les applis ne demandent pas l'accès à l'appareil photo, au micro, à la localisation, aux contacts ni aux photos.</li>
 </ul>
 <h2>3. Achats</h2>
-<p>Les achats intégrés (achat unique pour débloquer tout le contenu) sont gérés par <strong>Google Play</strong> ou l'<strong>App Store d'Apple</strong>. MJCStudio ne reçoit jamais tes données de paiement ; la boutique indique seulement à l'appli que l'achat existe afin de débloquer le contenu. Consulte aussi la politique de confidentialité de Google ou d'Apple.</p>
+<p>Les achats intégrés (achats uniques pour débloquer du contenu) sont gérés par <strong>Google Play</strong> ou l'<strong>App Store d'Apple</strong>. MJCStudio ne reçoit jamais tes données de paiement ; la boutique indique seulement à l'appli que l'achat existe afin de débloquer le contenu. Consulte aussi la politique de confidentialité de Google ou d'Apple.</p>
 <h2>4. Si tu nous écris</h2>
 <p>Avec « Écris-nous » ou « Envoyer un avis », ton appli de messagerie s'ouvre avec un message pouvant contenir la version de l'appli, la langue et le modèle de l'appareil, pour nous aider à résoudre le problème. Tu choisis de l'envoyer ou non. Nous utilisons ton adresse e-mail et ton message uniquement pour te répondre et les supprimons quand ils ne sont plus nécessaires, ou avant si tu le demandes.</p>
 <h2>5. Si tu partages un tableau de scores</h2>
@@ -181,7 +181,7 @@ priv = {
 <li><strong>Berechtigungen:</strong> Die Apps fragen nicht nach Zugriff auf Kamera, Mikrofon, Standort, Kontakte oder Fotos.</li>
 </ul>
 <h2>3. Käufe</h2>
-<p>In-App-Käufe (ein Einmalkauf zum Freischalten aller Inhalte) werden von <strong>Google Play</strong> oder dem <strong>App Store von Apple</strong> abgewickelt. MJCStudio erhält niemals deine Zahlungsdaten; der Store teilt der App nur mit, dass der Kauf besteht, damit die Inhalte freigeschaltet werden. Bitte beachte auch die Datenschutzerklärung von Google bzw. Apple.</p>
+<p>In-App-Käufe (Einmalkäufe zum Freischalten von Inhalten) werden von <strong>Google Play</strong> oder dem <strong>App Store von Apple</strong> abgewickelt. MJCStudio erhält niemals deine Zahlungsdaten; der Store teilt der App nur mit, dass der Kauf besteht, damit die Inhalte freigeschaltet werden. Bitte beachte auch die Datenschutzerklärung von Google bzw. Apple.</p>
 <h2>4. Wenn du uns schreibst</h2>
 <p>Über „Schreib uns“ oder „Feedback senden“ öffnet sich deine E-Mail-App mit einer Nachricht, die App-Version, Sprache und Gerätemodell enthalten kann, damit wir das Problem lösen können. Du entscheidest, ob du sie sendest. Deine E-Mail-Adresse und Nachricht nutzen wir nur für die Antwort und löschen sie, wenn sie nicht mehr gebraucht werden, oder früher auf Wunsch.</p>
 <h2>5. Wenn du eine Punktetabelle teilst</h2>
@@ -205,7 +205,7 @@ priv = {
 <li><strong>Permissões:</strong> as apps não pedem acesso à câmara, ao microfone, à localização, aos contactos nem às fotografias.</li>
 </ul>
 <h2>3. Compras</h2>
-<p>As compras dentro da app (compra única para desbloquear o conteúdo completo) são geridas pelo <strong>Google Play</strong> ou pela <strong>App Store da Apple</strong>. A MJCStudio nunca recebe os teus dados de pagamento; a loja apenas confirma à app que a compra existe para desbloquear o conteúdo. Consulta também a política de privacidade da Google ou da Apple.</p>
+<p>As compras dentro da app (compras únicas para desbloquear conteúdo) são geridas pelo <strong>Google Play</strong> ou pela <strong>App Store da Apple</strong>. A MJCStudio nunca recebe os teus dados de pagamento; a loja apenas confirma à app que a compra existe para desbloquear o conteúdo. Consulta também a política de privacidade da Google ou da Apple.</p>
 <h2>4. Se nos escreveres</h2>
 <p>Se usares «Escreve-nos» ou «Enviar comentário», abre-se a tua app de e-mail com uma mensagem que pode incluir a versão da app, o idioma e o modelo do dispositivo, para nos ajudar a resolver o problema. Tu decides se a envias. Usamos o teu endereço de e-mail e a tua mensagem apenas para te responder e apagamo-los quando deixam de ser necessários, ou antes, se nos pedires.</p>
 <h2>5. Se partilhares uma tabela de pontos</h2>
