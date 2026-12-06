@@ -35,7 +35,7 @@ def page(key, root, body):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{TITLES[key]['es']}</title>
 {metas}
-<meta name="description" content="MJCStudio: Rondalia (juegos en grupo) y Lexpedition (vocabulario para exámenes de idiomas).">
+<meta name="description" content="MJCStudio: Rondalia (una ronda de juegos, a tu manera) y Lexpedition (vocabulario para exámenes de idiomas).">
 <link rel="icon" href="{root}favicon.png">
 <link rel="apple-touch-icon" href="{root}img/apple-touch-icon.png">
 <link rel="stylesheet" href="{root}site.css">
