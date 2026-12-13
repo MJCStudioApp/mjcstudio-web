@@ -405,6 +405,33 @@ for _lg, (_h, _d, _new, _chips, _mem, _alt, (_a, _b)) in NEW630.items():
     _t['r_gg'] = _gg
     _t['r_a2'] = _alt
 
+# 6.34: juego nuevo «A la de tres» (en el grupo de charla, el último, como en la app) y ☕ Entre mayores en los cuatro juegos de charla.
+# Primero en la lista como «Nuevo:»; los tres juegos de la 6.30 dejan de anunciarse como nuevos. «Más de 20 juegos» sigue siendo cierto (22).
+NEW634 = {
+ 'es': ('Nuevo: A la de tres', 'Sale una pregunta «¿Quién de la mesa…?» y, a la de tres, todos señaláis a la vez a quien mejor encaja; después, si queréis, contáis por qué. Con 3 o más, también votando en secreto. Sin puntos, solo para decir cosas bonitas y reír juntos.', 'Nuevo: ', '👉 A la de tres',
+        ('Para conoceros mejor', 'No todo es competir: ¿Qué prefieres?, Conocernos, Historia encadenada y A la de tres abren conversaciones para descubrir gustos, recuerdos y anécdotas de los demás. Con ☕ Entre mayores, también temas de trabajo, crianza y recuerdos de antes.')),
+ 'en': ('New: Point on Three', 'A “Who at the table…?” question comes up and, on three, everyone points at once at whoever fits best; then, if you like, you say why. With 3 or more, you can also vote in secret. No points: just kind words and shared laughs.', 'New: ', '👉 Point on Three',
+        ('Get to know each other better', 'It is not all about winning: Would You Rather?, Get to Know You, Story Chain and Point on Three spark conversations to discover the tastes, memories and stories of the people around you. With ☕ Grown-ups’ table, also topics like work, parenting and memories from back in the day.')),
+ 'fr': ('Nouveau : Pointez à trois', 'Une question « Qui, autour de la table… ? » s’affiche et, à trois, tout le monde pointe en même temps la personne qui correspond le mieux ; ensuite, si vous voulez, vous dites pourquoi. À 3 ou plus, on peut aussi voter en secret. Sans points : juste des mots gentils et des rires partagés.', 'Nouveau : ', '👉 Pointez à trois',
+        ('Pour mieux se connaître', 'Il n\'y a pas que la compétition : Tu préfères ?, Faisons connaissance, Histoire à la chaîne et Pointez à trois lancent des conversations pour découvrir les goûts, les souvenirs et les anecdotes des autres. Avec ☕ Entre grands, aussi des sujets comme le travail, les enfants et les souvenirs d’autrefois.')),
+ 'de': ('Neu: Auf drei zeigen', 'Eine Frage „Wer am Tisch …?“ erscheint, und auf drei zeigen alle gleichzeitig auf die Person, die am besten passt; danach erzählt ihr, wenn ihr mögt, warum. Ab 3 könnt ihr auch geheim abstimmen. Ohne Punkte: nur nette Worte und gemeinsames Lachen.', 'Neu: ', '👉 Auf drei zeigen',
+        ('Einander besser kennenlernen', 'Es geht nicht nur ums Gewinnen: Was wäre dir lieber?, Kennenlernen, Kettengeschichte und Auf drei zeigen bringen Gespräche in Gang, in denen ihr Vorlieben, Erinnerungen und Anekdoten der anderen entdeckt. Mit ☕ Unter Großen auch Themen wie Arbeit, Kinder und Erinnerungen von früher.')),
+ 'pt': ('Novo: Aponta ao três', 'Sai uma pergunta «Quem da mesa…?» e, ao três, todos apontam ao mesmo tempo para quem encaixa melhor; depois, se quiserem, contam porquê. Com 3 ou mais, também se pode votar em segredo. Sem pontos: só para dizer coisas bonitas e rir juntos.', 'Novo: ', '👉 Aponta ao três',
+        ('Para se conhecerem melhor', 'Nem tudo é competir: O que preferes?, Conhecermo-nos, História encadeada e Aponta ao três abrem conversas para descobrir gostos, memórias e histórias dos outros. Com ☕ Entre graúdos, também temas como o trabalho, os filhos e as memórias de antigamente.')),
+}
+for _lg, (_h, _d, _new, _chip, (_th, _tx)) in NEW634.items():
+    _t = T[_lg]
+    assert _t['r_f'][0][1].startswith(_new), 'sin «Nuevo» anterior: ' + _lg
+    _t['r_f'] = [('👉', _h, _d)] + [(i, (h[len(_new):] if n == 0 else h), x) for n, (i, h, x) in enumerate(_t['r_f'])]
+    _i = [n for n, f in enumerate(_t['r_f']) if f[0] == '💬']
+    assert len(_i) == 1, 'charla: ' + _lg
+    _t['r_f'][_i[0]] = ('💬', _th, _tx)
+    _gg = list(_t['r_gg'])
+    _k = [n for n, (g, ids) in enumerate(_gg) if g.startswith('💬')]
+    assert len(_k) == 1, 'grupo de charla: ' + _lg
+    _gg[_k[0]] = (_gg[_k[0]][0], _gg[_k[0]][1] + [_chip])
+    _t['r_gg'] = _gg
+
 for _t in T.values():
     _t['r_f'] = [(i, h[:1].upper() + h[1:], x) for i, h, x in _t['r_f']]
 
