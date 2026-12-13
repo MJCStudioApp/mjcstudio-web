@@ -26,7 +26,7 @@ def block(t, lg):
 <h3 class="modes-h">{t['r_mh']}</h3>
 <div class="modes">{feats(t['r_m'])}</div>
 {feats(t['r_f'])}
-{shots(('ron-inicio', t['r_a1']), ('ron-rapido', t['r_aq']), ('ron-verdad', t['r_a3']), ('ron-ojo', t['r_a2']))}
+{shots(('ron-inicio', t['r_a1']), ('ron-tres', t['r_a4']), ('ron-rapido', t['r_aq']), ('ron-verdad', t['r_a3']), ('ron-ojo', t['r_a2']))}
 <h3>{t['r_gh']}</h3>
 {groups(t['r_gg'])}
 <p class="note">{t['r_n']}</p>
@@ -431,6 +431,11 @@ for _lg, (_h, _d, _new, _chip, (_th, _tx)) in NEW634.items():
     assert len(_k) == 1, 'grupo de charla: ' + _lg
     _gg[_k[0]] = (_gg[_k[0]][0], _gg[_k[0]][1] + [_chip])
     _t['r_gg'] = _gg
+
+# 6.34: captura de «A la de tres» en la fila de imágenes de Rondalia
+ALT634 = {'es': 'A la de tres: «¿Quién de la mesa…?»', 'en': 'Point on Three: “Who at the table…?”', 'fr': 'Pointez à trois : « Qui, autour de la table… ? »', 'de': 'Auf drei zeigen: „Wer am Tisch …?“', 'pt': 'Aponta ao três: «Quem da mesa…?»'}
+for _lg, _a in ALT634.items():
+    T[_lg]['r_a4'] = _a
 
 for _t in T.values():
     _t['r_f'] = [(i, h[:1].upper() + h[1:], x) for i, h, x in _t['r_f']]
