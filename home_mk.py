@@ -40,7 +40,7 @@ def block(t, lg):
 <p>{t['l_p']}</p>
 {chips(t['l_langs'])}
 {feats(t['l_f'])}
-{shots(('lex-usuarios', t['l_a3']), ('lex-carta', t['l_a1']), ('lex-progreso', t['l_a2']))}
+{shots(('lex-usuarios', t['l_a3']), ('lex-carta', t['l_a1']), ('lex-huecos', t['l_a4']), ('lex-progreso', t['l_a2']))}
 <p class="note">{t['l_n']}</p>
 {store('lexpedition', '6829351766', 'l')}
 </section>
@@ -127,7 +127,7 @@ T['es'] = dict(
       ('🌱', 'Motivación diaria', 'Un test diario por ruta con nota, racha, meta de XP, misiones e insignias. Ideal para crear el hábito.'),
       ('✈️', 'Sin conexión', 'En el metro, en el avión o donde no haya cobertura: Lexpedition funciona sin internet y sin gastar datos. Todo el vocabulario va dentro de la app.'),
       ('🗣️', 'En tu idioma', 'La app habla español, inglés, francés o alemán, y los significados pueden salir traducidos a tu idioma o como definición.')],
- l_a1='Carta de navegación de Lexpedition', l_a2='Progreso, rango y récords en Lexpedition',
+ l_a1='Carta de navegación de Lexpedition', l_a2='Progreso, rango y récords en Lexpedition', l_a4='Huecos en Lexpedition: escribe lo que falta y toca «Comprobar»',
  l_n='Para cualquier edad: desde niños que preparan su primer certificado hasta adultos. Funciona en móvil y tableta, con varios perfiles en el mismo dispositivo.',
  c_h='Características',
  c=['Sin anuncios.', 'Sin cuentas ni registro.', 'Funcionan sin conexión: sin datos móviles ni cobertura.', 'Para móvil y tableta: Android, iPhone y iPad.', 'No recogemos datos personales: todo se guarda en tu dispositivo.', 'Aptas para menores: compras y enlaces protegidos con una pregunta para adultos.', 'Sin suscripciones: el contenido extra es opcional y se paga una sola vez.'],
@@ -166,7 +166,7 @@ T['en'] = dict(
       ('🌱', 'Daily motivation', 'One daily test per route with a score, streaks, XP goal, missions and badges. Perfect to build the habit.'),
       ('✈️', 'Study offline', 'On the train, on a plane or anywhere without signal: Lexpedition works without internet and uses no data. All the vocabulary is built into the app.'),
       ('🗣️', 'In your language', 'The app speaks English, Spanish, French or German, and meanings can be shown as translations or definitions.')],
- l_a1='Lexpedition sea chart', l_a2='Progress, rank and records in Lexpedition',
+ l_a1='Lexpedition sea chart', l_a2='Progress, rank and records in Lexpedition', l_a4='Gaps in Lexpedition: type what’s missing and tap “Check”',
  l_n='For every age: from children preparing their first certificate to adults. Works on phones and tablets, with several profiles on the same device.',
  c_h='Features',
  c=['No ads.', 'No accounts or sign-up.', 'They work offline: no mobile data or signal needed.', 'For phones and tablets: Android, iPhone and iPad.', "We don't collect personal data: everything stays on your device.", 'Child-friendly: purchases and links are protected by a question for adults.', 'No subscriptions: extra content is optional and paid for once.'],
@@ -205,7 +205,7 @@ T['fr'] = dict(
       ('🌱', 'Motivation quotidienne', 'Un test du jour par route, noté, série, objectif d\'XP, missions et badges. Idéal pour prendre l\'habitude.'),
       ('✈️', 'Hors connexion', 'Dans le métro, en avion ou sans réseau : Lexpedition fonctionne sans internet et ne consomme pas de données. Tout le vocabulaire est déjà dans l\'appli.'),
       ('🗣️', 'Dans ta langue', 'L\'appli parle français, espagnol, anglais ou allemand, et les sens s\'affichent en traduction ou en définition.')],
- l_a1='Carte marine de Lexpedition', l_a2='Progrès, grade et records dans Lexpedition',
+ l_a1='Carte marine de Lexpedition', l_a2='Progrès, grade et records dans Lexpedition', l_a4='Trous dans Lexpedition : écris ce qui manque et touche « Vérifier »',
  l_n="Pour tous les âges : des enfants qui préparent leur premier diplôme aux adultes. Fonctionne sur téléphone et tablette, avec plusieurs profils sur le même appareil.",
  c_h='Caractéristiques',
  c=['Pas de publicité.', 'Pas de compte ni d\'inscription.', 'Elles fonctionnent hors connexion : ni données mobiles ni réseau.', 'Pour téléphone et tablette : Android, iPhone et iPad.', 'Aucune donnée personnelle collectée : tout reste sur ton appareil.', 'Adapté aux enfants : achats et liens protégés par une question pour adultes.', 'Sans abonnement : le contenu en plus est facultatif et se paie une seule fois.'],
@@ -244,7 +244,7 @@ T['de'] = dict(
       ('🌱', 'Tägliche Motivation', 'Ein Tagestest pro Route mit Note, Serie, XP-Ziel, Missionen und Abzeichen. Ideal, um dranzubleiben.'),
       ('✈️', 'Offline lernen', 'In der U-Bahn, im Flugzeug oder im Funkloch: Lexpedition funktioniert ohne Internet und verbraucht kein Datenvolumen. Der ganze Wortschatz steckt schon in der App.'),
       ('🗣️', 'In deiner Sprache', 'Die App spricht Deutsch, Spanisch, Englisch oder Französisch, und Bedeutungen erscheinen als Übersetzung oder Definition.')],
- l_a1='Seekarte in Lexpedition', l_a2='Fortschritt, Rang und Rekorde in Lexpedition',
+ l_a1='Seekarte in Lexpedition', l_a2='Fortschritt, Rang und Rekorde in Lexpedition', l_a4='Lücken in Lexpedition: schreib, was fehlt, und tippe auf „Prüfen“',
  l_n='Für jedes Alter: von Kindern vor ihrem ersten Zertifikat bis zu Erwachsenen. Läuft auf Handy und Tablet, mit mehreren Profilen auf einem Gerät.',
  c_h='Funktionen',
  c=['Keine Werbung.', 'Für Handy und Tablet: Android, iPhone und iPad.', 'Kein Konto, keine Anmeldung.', 'Funktionieren offline: ohne mobile Daten und ohne Netz.', 'Wir sammeln keine personenbezogenen Daten: Alles bleibt auf deinem Gerät.', 'Kindgerecht: Käufe und Links sind durch eine Frage für Erwachsene geschützt.', 'Kein Abo: Zusatzinhalte sind optional und werden nur einmal bezahlt.'],
@@ -284,7 +284,7 @@ T['pt'] = dict(
       ('🌱', 'Motivação diária', 'Um teste diário por rota com nota, sequência, meta de XP, missões e medalhas. Ideal para criar o hábito.'),
       ('✈️', 'Sem ligação', 'No metro, no avião ou onde não haja rede: a Lexpedition funciona sem internet e sem gastar dados. Todo o vocabulário está dentro da app.'),
       ('🗣️', 'Na tua língua', 'A app está em espanhol, inglês, francês ou alemão, e os significados podem aparecer traduzidos ou como definição.')],
- l_a1='Carta de navegação da Lexpedition', l_a2='Progresso, posto e recordes na Lexpedition',
+ l_a1='Carta de navegação da Lexpedition', l_a2='Progresso, posto e recordes na Lexpedition', l_a4='Lacunas na Lexpedition: escreve o que falta e confirma a resposta',
  l_n='Para qualquer idade: de crianças que preparam o primeiro certificado a adultos. Funciona no telemóvel e no tablet, com vários perfis no mesmo dispositivo.',
  c_h='Características',
  c=['Sem anúncios.', 'Sem contas nem registo.', 'Funcionam sem ligação: sem dados móveis nem rede.', 'Para telemóvel e tablet: Android, iPhone e iPad.', 'Não recolhemos dados pessoais: tudo fica guardado no teu dispositivo.', 'Adequadas a menores: compras e ligações protegidas com uma pergunta para adultos.', 'Sem subscrições: o conteúdo extra é opcional e paga-se uma só vez.'],
