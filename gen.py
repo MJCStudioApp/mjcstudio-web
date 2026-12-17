@@ -7,8 +7,8 @@ UPDATED = {'es': 'Última actualización: 6 de diciembre de 2026', 'en': 'Last u
 MENU = {'home': {'es': 'Inicio', 'en': 'Home', 'fr': 'Accueil', 'de': 'Start', 'pt': 'Início'},
         'priv': {'es': 'Privacidad', 'en': 'Privacy', 'fr': 'Confidentialité', 'de': 'Datenschutz', 'pt': 'Privacidade'},
         'sup': {'es': 'Soporte', 'en': 'Support', 'fr': 'Assistance', 'de': 'Support', 'pt': 'Apoio'}}
-TITLES = {'home': {'es': 'MJCStudio · Apps para aprender y jugar', 'en': 'MJCStudio · Apps to learn and play',
-                   'fr': 'MJCStudio · Applis pour apprendre et jouer', 'de': 'MJCStudio · Apps zum Lernen und Spielen', 'pt': 'MJCStudio · Apps para aprender e jogar'},
+TITLES = {'home': {'es': 'MJCStudio · Juega con los tuyos. Aprende idiomas.', 'en': 'MJCStudio · Play together. Learn languages.',
+                   'fr': 'MJCStudio · Joue avec tes proches. Apprends des langues.', 'de': 'MJCStudio · Zusammen spielen. Sprachen lernen.', 'pt': 'MJCStudio · Joga com os teus. Aprende línguas.'},
           'priv': {'es': 'Política de privacidad · MJCStudio', 'en': 'Privacy policy · MJCStudio',
                    'fr': 'Politique de confidentialité · MJCStudio', 'de': 'Datenschutzerklärung · MJCStudio', 'pt': 'Política de privacidade · MJCStudio'},
           'sup': {'es': 'Soporte · MJCStudio', 'en': 'Support · MJCStudio', 'fr': 'Assistance · MJCStudio', 'de': 'Support · MJCStudio', 'pt': 'Apoio · MJCStudio'}}
@@ -35,7 +35,7 @@ def page(key, root, body):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{TITLES[key]['es']}</title>
 {metas}
-<meta name="description" content="MJCStudio: Rondalia (una ronda de juegos, a tu manera) y Lexpedition (vocabulario para exámenes de idiomas).">
+<meta name="description" content="Rondalia: una ronda de juegos para la sobremesa, en familia, con amigos o tú solo, con un solo móvil. Lexpedition: el vocabulario de tu examen de idiomas. Sin anuncios.">
 <link rel="icon" href="{root}favicon.png">
 <link rel="apple-touch-icon" href="{root}img/apple-touch-icon.png">
 <link rel="stylesheet" href="{root}site.css">

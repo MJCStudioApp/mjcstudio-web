@@ -71,3 +71,15 @@ a[href^="https://x.com"],a[href^="https://www.instagram.com"],a[href^="https://w
 .modes .feats{grid-template-columns:1fr 1fr;margin:10px 0 20px}
 .modes .feat{background:#eef2fd;border:2px solid #c9d3f4}
 @media (max-width:520px){.modes .feats{grid-template-columns:1fr}}
+
+/* 17/12/2026: portada con mensaje directo y una tarjeta por app; descarga arriba de cada app */
+.hero h1{font-size:1.9rem}
+.picks{margin:0 0 6px}
+.picks .app{border-radius:22px}
+.picks .app h2{margin:0 0 4px;font-size:1.25rem}
+.picks .app p{color:var(--ink);margin:0 0 12px}
+.picks .btn{min-height:48px}
+.cta.dl{margin:12px 0 4px}
+.cta.dl .btn{min-height:48px}
+.about{margin:26px 0 0}
+.about p{color:var(--muted)}

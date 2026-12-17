@@ -12,17 +12,26 @@ def block(t, lg):
         return (f'<div class="store"><h3>📱 {b["h"]}</h3><p>{b["p"]}</p>'
                 f'<div class="cta"><a class="btn {cls}" href="https://play.google.com/store/apps/details?id=com.mjcstudio.{app}" rel="noopener">{b["gp"]}</a>'
                 f'<a class="btn {cls}" href="https://apps.apple.com/{cc}/app/id{aid}" rel="noopener">{b["b"]}</a></div></div>')
+    def dl(app, aid, cls):  # 17/12/2026: descarga a la vista nada más llegar a la app (el bloque «Descárgala ya» sigue al final)
+        b = STORE[lg]
+        cc = {'es': 'es', 'en': 'us', 'fr': 'fr', 'de': 'de', 'pt': 'pt'}[lg]
+        return (f'<div class="cta dl"><a class="btn {cls}" href="https://play.google.com/store/apps/details?id=com.mjcstudio.{app}" rel="noopener">{b["gp"]}</a>'
+                f'<a class="btn {cls}" href="https://apps.apple.com/{cc}/app/id{aid}" rel="noopener">{b["b"]}</a></div>')
     chips = lambda items: '<div class="chips">' + ''.join(f'<span>{c}</span>' for c in items) + '</div>'
     groups = lambda gs: '<div class="ggrp">' + ''.join(f'<div class="gg"><h4>{h}</h4>{chips(c)}</div>' for h, c in gs) + '</div>'  # 6.28: juegos por tipo, como en la app
     return f'''<section class="hero">
 <h1>{t['h1']}</h1>
 <p class="lead">{t['lead']}</p>
-<div class="cta"><a class="btn r" href="#rondalia-{lg}">{t['b1']}</a><a class="btn l" href="#lexpedition-{lg}">{t['b2']}</a></div>
+<div class="apps picks">
+<div class="app"><img src="img/rondalia.png" alt="" width="64" height="64"><div><h2>Rondalia</h2><p>{t['h_r']}</p><a class="btn r" href="#rondalia-{lg}">{t['b1']}</a></div></div>
+<div class="app"><img src="img/lexpedition.png" alt="" width="64" height="64"><div><h2>Lexpedition</h2><p>{t['h_l']}</p><a class="btn l" href="#lexpedition-{lg}">{t['b2']}</a></div></div>
+</div>
 </section>
 
 <section class="appsec" id="rondalia-{lg}">
 <div class="apphead"><img src="img/rondalia.png" alt="" width="72" height="72"><div><h2>Rondalia</h2><p class="kicker">{t['r_k']}</p></div></div>
 <p>{t['r_p']}</p>
+{dl('rondalia', '6829351479', 'r')}
 <h3 class="modes-h">{t['r_mh']}</h3>
 <div class="modes">{feats(t['r_m'])}</div>
 {feats(t['r_f'])}
@@ -38,11 +47,17 @@ def block(t, lg):
 <section class="appsec" id="lexpedition-{lg}">
 <div class="apphead"><img src="img/lexpedition.png" alt="" width="72" height="72"><div><h2>Lexpedition</h2><p class="kicker">{t['l_k']}</p></div></div>
 <p>{t['l_p']}</p>
+{dl('lexpedition', '6829351766', 'l')}
 {chips(t['l_langs'])}
 {feats(t['l_f'])}
 {shots(('lex-usuarios', t['l_a3']), ('lex-carta', t['l_a1']), ('lex-huecos', t['l_a4']), ('lex-progreso', t['l_a2']))}
 <p class="note">{t['l_n']}</p>
 {store('lexpedition', '6829351766', 'l')}
+</section>
+
+<section class="about">
+<h2>{t['ab_h']}</h2>
+<p>{t['about']}</p>
 </section>
 
 <section class="promise">
@@ -94,9 +109,12 @@ STORE = {
 
 T = {}
 T['es'] = dict(
- h1='Apps para aprender y jugar',
- lead='Somos MJCStudio, un pequeño estudio independiente de desarrollo de software y aplicaciones, con sede en España. Todo empezó como un hobby en casa, en familia. Hacemos apps cuidadas, sin anuncios y sin recoger datos, para pasar buenos ratos juntos y aprender sin darse cuenta.',
- b1='🎲 Rondalia', b2='⛵ Lexpedition',
+ h1='Juega con los tuyos. Aprende idiomas.',
+ lead='Dos apps para el móvil y la tableta: sin anuncios, sin cuentas y sin internet.',
+ h_r='Una ronda de juegos para la sobremesa: en familia, con amigos o tú solo, con un solo móvil.', h_l='El vocabulario que más cuesta de tu examen de idiomas, con cinco minutos al día.',
+ ab_h='Quiénes somos',
+ about='Somos MJCStudio, un pequeño estudio independiente de desarrollo de software y aplicaciones, con sede en España. Todo empezó como un hobby en casa, en familia. Hacemos apps cuidadas, sin anuncios y sin recoger datos, para pasar buenos ratos juntos y aprender sin darse cuenta.',
+ b1='🎲 Ver los juegos', b2='⛵ Ver cómo funciona',
  r_k='Una ronda de juegos, a tu manera',
  r_p='Cualquier rato es bueno para jugar: la sobremesa, un viaje en coche, la espera en un restaurante, una tarde de lluvia o una reunión con amigos. Saca el móvil y empieza la partida, en familia, con amigos o tú solo. Un solo móvil que se va pasando, o una tableta en el centro de la mesa, sin internet, sin cuentas y sin que nadie tenga que leer instrucciones: abuelos, padres y peques juegan juntos, cada uno a su nivel.',
  r_f=[('👨‍👩‍👧‍👦', 'Cada uno a su nivel', 'Cuatro niveles de dificultad, del 1 al 4. En la misma partida, el peque recibe su pregunta y el abuelo la suya.'),
@@ -133,9 +151,12 @@ T['es'] = dict(
  c=['Sin anuncios.', 'Sin cuentas ni registro.', 'Funcionan sin conexión: sin datos móviles ni cobertura.', 'Para móvil y tableta: Android, iPhone y iPad.', 'No recogemos datos personales: todo se guarda en tu dispositivo.', 'Aptas para menores: compras y enlaces protegidos con una pregunta para adultos.', 'Sin suscripciones: el contenido extra es opcional y se paga una sola vez.'],
  mail='¿Dudas o ideas? Escríbenos a')
 T['en'] = dict(
- h1='Apps to learn and play',
- lead="We are MJCStudio, a small independent software and app development studio based in Spain. It all started as a hobby at home, as a family. We make carefully crafted apps with no ads and no data collection, for great times together and learning without noticing.",
- b1='🎲 Rondalia', b2='⛵ Lexpedition',
+ h1='Play together. Learn languages.',
+ lead='Two apps for phone and tablet: no ads, no accounts and no internet needed.',
+ h_r='A round of games for the table: with family, with friends or on your own, on just one phone.', h_l='The trickiest vocabulary for your language exam, in five minutes a day.',
+ ab_h='Who we are',
+ about="We are MJCStudio, a small independent software and app development studio based in Spain. It all started as a hobby at home, as a family. We make carefully crafted apps with no ads and no data collection, for great times together and learning without noticing.",
+ b1='🎲 See the games', b2='⛵ See how it works',
  r_k='A round of games, played your way',
  r_p="Any moment is a good moment to play: after a meal, on a car trip, waiting at a restaurant, on a rainy afternoon or with friends. Bring out your phone and start playing, with family, with friends or on your own. One phone passed around, or a tablet in the middle of the table, no internet, no accounts and no rules to read: grandparents, parents and kids play together, each at their own level.",
  r_f=[('👨‍👩‍👧‍👦', 'Everyone at their level', 'Four difficulty levels, from 1 to 4. In the same game, the little one gets their question and grandpa gets his.'),
@@ -172,9 +193,12 @@ T['en'] = dict(
  c=['No ads.', 'No accounts or sign-up.', 'They work offline: no mobile data or signal needed.', 'For phones and tablets: Android, iPhone and iPad.', "We don't collect personal data: everything stays on your device.", 'Child-friendly: purchases and links are protected by a question for adults.', 'No subscriptions: extra content is optional and paid for once.'],
  mail='Questions or ideas? Write to')
 T['fr'] = dict(
- h1='Des applis pour apprendre et jouer',
- lead="Nous sommes MJCStudio, un petit studio indépendant de développement de logiciels et d'applications, basé en Espagne. Tout a commencé comme un passe-temps à la maison, en famille. Nous créons des applis soignées, sans publicité et sans collecte de données, pour passer de bons moments ensemble et apprendre sans s'en rendre compte.",
- b1='🎲 Rondalia', b2='⛵ Lexpedition',
+ h1='Joue avec tes proches. Apprends des langues.',
+ lead='Deux applis pour téléphone et tablette : sans pub, sans compte et sans internet.',
+ h_r='Une ronde de jeux pour la table : en famille, entre amis ou en solo, avec un seul téléphone.', h_l='Le vocabulaire le plus difficile de ton examen de langue, en cinq minutes par jour.',
+ ab_h='Qui sommes-nous ?',
+ about="Nous sommes MJCStudio, un petit studio indépendant de développement de logiciels et d'applications, basé en Espagne. Tout a commencé comme un passe-temps à la maison, en famille. Nous créons des applis soignées, sans publicité et sans collecte de données, pour passer de bons moments ensemble et apprendre sans s'en rendre compte.",
+ b1='🎲 Voir les jeux', b2='⛵ Voir comment ça marche',
  r_k='Une ronde de jeux, à ta façon',
  r_p="Tous les moments sont bons pour jouer : après le repas, en voiture, en attendant au restaurant, un après-midi de pluie ou entre amis. Sors ton téléphone et la partie commence, en famille, entre amis ou en solo. Un seul téléphone qui passe de main en main, ou une tablette au centre de la table, sans internet, sans compte et sans règles à lire : grands-parents, parents et enfants jouent ensemble, chacun à son niveau.",
  r_f=[('👨‍👩‍👧‍👦', 'Chacun à son niveau', 'Quatre niveaux de difficulté, de 1 à 4. Dans la même partie, le petit a sa question et le grand-père la sienne.'),
@@ -211,9 +235,12 @@ T['fr'] = dict(
  c=['Pas de publicité.', 'Pas de compte ni d\'inscription.', 'Elles fonctionnent hors connexion : ni données mobiles ni réseau.', 'Pour téléphone et tablette : Android, iPhone et iPad.', 'Aucune donnée personnelle collectée : tout reste sur ton appareil.', 'Adapté aux enfants : achats et liens protégés par une question pour adultes.', 'Sans abonnement : le contenu en plus est facultatif et se paie une seule fois.'],
  mail='Une question, une idée ? Écris-nous à')
 T['de'] = dict(
- h1='Apps zum Lernen und Spielen',
- lead='Wir sind MJCStudio, ein kleines unabhängiges Studio für Software- und App-Entwicklung aus Spanien. Alles begann als Hobby zu Hause, in der Familie. Wir machen liebevoll gestaltete Apps ohne Werbung und ohne Datensammlung – für schöne Stunden miteinander und Lernen ganz nebenbei.',
- b1='🎲 Rondalia', b2='⛵ Lexpedition',
+ h1='Zusammen spielen. Sprachen lernen.',
+ lead='Zwei Apps für Handy und Tablet: ohne Werbung, ohne Konto und ohne Internet.',
+ h_r='Eine Runde Spiele für den Tisch: mit der Familie, mit Freunden oder allein – mit nur einem Handy.', h_l='Der schwierigste Wortschatz für deine Sprachprüfung, in fünf Minuten am Tag.',
+ ab_h='Wer wir sind',
+ about='Wir sind MJCStudio, ein kleines unabhängiges Studio für Software- und App-Entwicklung aus Spanien. Alles begann als Hobby zu Hause, in der Familie. Wir machen liebevoll gestaltete Apps ohne Werbung und ohne Datensammlung – für schöne Stunden miteinander und Lernen ganz nebenbei.',
+ b1='🎲 Spiele ansehen', b2='⛵ So funktioniert’s',
  r_k='Eine Runde Spiele – wie du willst',
  r_p='Jeder Moment ist gut, um zu spielen: nach dem Essen, auf der Autofahrt, beim Warten im Restaurant, an einem Regennachmittag oder mit Freunden. Handy raus – und los geht\'s, mit der Familie, mit Freunden oder allein. Ein Handy, das herumgereicht wird, oder ein Tablet in der Mitte des Tisches, ohne Internet, ohne Konto und ohne Anleitung lesen: Großeltern, Eltern und Kinder spielen zusammen, jeder auf seinem Niveau.',
  r_f=[('👨‍👩‍👧‍👦', 'Jeder auf seinem Niveau', 'Vier Schwierigkeitsstufen, von 1 bis 4. Im selben Spiel bekommt das Kind seine Frage und der Opa seine.'),
@@ -251,9 +278,12 @@ T['de'] = dict(
  mail='Fragen oder Ideen? Schreib uns an')
 
 T['pt'] = dict(
- h1='Apps para aprender e jogar',
- lead='Somos a MJCStudio, um pequeno estúdio independente de desenvolvimento de software e aplicações, sediado em Espanha. Tudo começou como um passatempo em casa, em família. Fazemos apps cuidadas, sem anúncios e sem recolher dados, para passar bons momentos juntos e aprender sem dar por isso.',
- b1='🎲 Rondalia', b2='⛵ Lexpedition',
+ h1='Joga com os teus. Aprende línguas.',
+ lead='Duas apps para telemóvel e tablet: sem anúncios, sem contas e sem internet.',
+ h_r='Uma ronda de jogos para a mesa: em família, com amigos ou sozinho, com um só telemóvel.', h_l='O vocabulário mais difícil do teu exame de línguas, em cinco minutos por dia.',
+ ab_h='Quem somos',
+ about='Somos a MJCStudio, um pequeno estúdio independente de desenvolvimento de software e aplicações, sediado em Espanha. Tudo começou como um passatempo em casa, em família. Fazemos apps cuidadas, sem anúncios e sem recolher dados, para passar bons momentos juntos e aprender sem dar por isso.',
+ b1='🎲 Ver os jogos', b2='⛵ Ver como funciona',
  r_k='Uma ronda de jogos, à tua maneira',
  r_p='Qualquer momento é bom para jogar: depois do jantar, numa viagem de carro, à espera num restaurante, numa tarde de chuva ou com amigos. Pega no telemóvel e começa a partida, em família, com amigos ou sozinho. Um só telemóvel que vai passando de mão em mão, ou um tablet no centro da mesa, sem internet, sem contas e sem ninguém ter de ler instruções: avós, pais e pequenos jogam juntos, cada um ao seu nível.',
  r_f=[('👨‍👩‍👧‍👦', 'Cada um ao seu nível', 'Quatro níveis de dificuldade, do 1 ao 4. Na mesma partida, o pequeno recebe a sua pergunta e o avô a dele.'),
