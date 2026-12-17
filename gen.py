@@ -7,11 +7,21 @@ UPDATED = {'es': 'Última actualización: 6 de diciembre de 2026', 'en': 'Last u
 MENU = {'home': {'es': 'Inicio', 'en': 'Home', 'fr': 'Accueil', 'de': 'Start', 'pt': 'Início'},
         'priv': {'es': 'Privacidad', 'en': 'Privacy', 'fr': 'Confidentialité', 'de': 'Datenschutz', 'pt': 'Privacidade'},
         'sup': {'es': 'Soporte', 'en': 'Support', 'fr': 'Assistance', 'de': 'Support', 'pt': 'Apoio'}}
-TITLES = {'home': {'es': 'MJCStudio · Juega con los tuyos. Aprende idiomas.', 'en': 'MJCStudio · Play together. Learn languages.',
-                   'fr': 'MJCStudio · Joue avec tes proches. Apprends des langues.', 'de': 'MJCStudio · Zusammen spielen. Sprachen lernen.', 'pt': 'MJCStudio · Joga com os teus. Aprende línguas.'},
+# 17/12/2026 (SEO): el título lleva lo que se busca (marcas y «juegos en grupo», como el nombre en las tiendas); el titular de la portada va en OG (vista previa al compartir)
+TITLES = {'home': {'es': 'Rondalia: juegos en grupo · Lexpedition: vocabulario de idiomas · MJCStudio', 'en': 'Rondalia: group party games · Lexpedition: language vocabulary · MJCStudio',
+                   'fr': 'Rondalia : jeux en groupe · Lexpedition : vocabulaire de langues · MJCStudio', 'de': 'Rondalia: Gruppenspiele · Lexpedition: Wortschatz für Sprachprüfungen · MJCStudio', 'pt': 'Rondalia: jogos em grupo · Lexpedition: vocabulário de línguas · MJCStudio'},
           'priv': {'es': 'Política de privacidad · MJCStudio', 'en': 'Privacy policy · MJCStudio',
                    'fr': 'Politique de confidentialité · MJCStudio', 'de': 'Datenschutzerklärung · MJCStudio', 'pt': 'Política de privacidade · MJCStudio'},
           'sup': {'es': 'Soporte · MJCStudio', 'en': 'Support · MJCStudio', 'fr': 'Assistance · MJCStudio', 'de': 'Support · MJCStudio', 'pt': 'Apoio · MJCStudio'}}
+
+
+OG_HOME = 'MJCStudio · Juega con los tuyos. Aprende idiomas.'
+DESC = {'es': 'Rondalia: juegos en grupo para la familia y los amigos, con un solo móvil y sin internet. Lexpedition: vocabulario de inglés, alemán, francés y español, del A1 al C2. Sin anuncios.',
+        'en': 'Rondalia: group party games for family and friends, on just one phone, no internet needed. Lexpedition: English, German, French and Spanish vocabulary, from A1 to C2. No ads.',
+        'fr': 'Rondalia : des jeux en groupe pour la famille et les amis, avec un seul téléphone et sans internet. Lexpedition : vocabulaire d’anglais, d’allemand, de français et d’espagnol, du A1 au C2. Sans pub.',
+        'de': 'Rondalia: Gruppenspiele für Familie und Freunde, mit nur einem Handy und ohne Internet. Lexpedition: Wortschatz für Englisch, Deutsch, Französisch und Spanisch, von A1 bis C2. Ohne Werbung.',
+        'pt': 'Rondalia: jogos em grupo para a família e os amigos, com um só telemóvel e sem internet. Lexpedition: vocabulário de inglês, alemão, francês e espanhol, do A1 ao C2. Sem anúncios.'}
+URLS = {'home': 'https://mjcstudio.com/', 'priv': 'https://mjcstudio.com/privacidad/', 'sup': 'https://mjcstudio.com/soporte/'}
 
 
 def L(d, tag='div'):
@@ -22,7 +32,8 @@ def page(key, root, body):
     links = [('home', root), ('priv', root + 'privacidad/'), ('sup', root + 'soporte/')]
     menu = ''.join(f'<a href="{h}"{" class=on" if k == key else ""}>' + ''.join(
         f'<span data-l="{l}">{MENU[k][l]}</span>' for l in LANGS) + '</a>' for k, h in links)
-    metas = ''.join(f'<meta name="t-{l}" content="{TITLES[key][l]}">' for l in LANGS)
+    metas = ''.join(f'<meta name="t-{l}" content="{TITLES[key][l]}">' for l in LANGS) + ''.join(f'<meta name="d-{l}" content="{DESC[l]}">' for l in LANGS)
+    ogt = OG_HOME if key == 'home' else TITLES[key]['es']
     foot = L({'es': '© 2026 MJCStudio · Desarrollador independiente · España',
               'en': '© 2026 MJCStudio · Independent developer · Spain',
               'fr': '© 2026 MJCStudio · Développeur indépendant · Espagne',
@@ -35,7 +46,13 @@ def page(key, root, body):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{TITLES[key]['es']}</title>
 {metas}
-<meta name="description" content="Rondalia: una ronda de juegos para la sobremesa, en familia, con amigos o tú solo, con un solo móvil. Lexpedition: el vocabulario de tu examen de idiomas. Sin anuncios.">
+<meta name="description" content="{DESC['es']}">
+<link rel="canonical" href="{URLS[key]}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MJCStudio">
+<meta property="og:url" content="{URLS[key]}">
+<meta property="og:title" content="{ogt}">
+<meta property="og:description" content="{DESC['es']}">
 <link rel="icon" href="{root}favicon.png">
 <link rel="apple-touch-icon" href="{root}img/apple-touch-icon.png">
 <link rel="stylesheet" href="{root}site.css">
@@ -287,4 +304,6 @@ for key, root, content, path in [('home', './', home, 'index.html'), ('priv', '.
                                  ('sup', '../', sup, 'soporte/index.html')]:
     body = L({l: content[l].replace('src="img/', f'src="{root}img/') for l in LANGS})
     open(os.path.join(OUT, path), 'w', encoding='utf-8').write(page(key, root, body))
+open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8').write('User-agent: *\nAllow: /\n\nSitemap: https://mjcstudio.com/sitemap.xml\n')
+open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{u}</loc></url>\n' for u in URLS.values()) + '</urlset>\n')
 print('ok')
