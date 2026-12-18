@@ -1,6 +1,7 @@
 /* 18/12/2026: una dirección por idioma (/, /en/, /fr/, /de/, /pt/).
    - El selector son enlaces reales; al tocarlo se recuerda la elección (única cosa que se guarda: "mjc-lang-sel").
-   - Aviso discreto si el idioma elegido (o, si no hay elección, el del navegador) es otro de los 5: nunca redirige solo.
+   - Aviso discreto si el idioma elegido (o, si no hay elección, el del navegador) es otro de los 5; con el navegador en un
+     idioma que no es de los 5 (italiano, japonés…), se sugiere el inglés. Nunca redirige solo.
    - La redirección de enlaces antiguos (?lang=xx) y de la elección guardada en la portada va en el <head> de las páginas en español. */
 (function () {
   var K = 'mjc-lang-sel', L = ['es', 'en', 'fr', 'de', 'pt'], d = document;
@@ -17,6 +18,7 @@
   if (L.indexOf(pref) < 0) {
     pref = ((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
     if (pref === 'ca' || pref === 'gl' || pref === 'eu') pref = 'es';
+    else if (pref && L.indexOf(pref) < 0) pref = 'en'; // 18/12/2026 (Carlos): otros idiomas, se les sugiere el inglés
   }
   if (L.indexOf(pref) < 0 || pref === P) return;
   var alt = d.querySelector('link[rel="alternate"][hreflang="' + pref + '"]'), main = d.querySelector('main');

@@ -168,9 +168,16 @@ with sync_playwright() as pw:
                 pg.click('.lnote .stay'); ok(pg.locator('.lnote').count() == 0, 'el aviso no se cierra')
                 pg.reload(); pg.wait_for_timeout(300); ok(pg.locator('.lnote').count() == 0, f'aviso {loc}: vuelve tras «Seguir en…»')
             ctx.close()
-    for loc in ('es-ES', 'it-IT', 'ja-JP'):
+    for loc in ('es-ES', 'gl-ES'):
         ctx = br.new_context(locale=loc); pg = ctx.new_page(); pg.goto(BASE + '/'); pg.wait_for_timeout(300)
         ok(pg.locator('.lnote').count() == 0, f'aviso con {loc} en /'); ctx.close()
+    for loc, page_ in [('it-IT', '/'), ('ja-JP', '/privacidad/'), ('nl-NL', '/de/')]:  # otros idiomas: se sugiere el inglés
+        ctx = br.new_context(locale=loc); pg = ctx.new_page(); pg.goto(BASE + page_); pg.wait_for_timeout(300)
+        ok(pg.url == BASE + page_, f'{loc} {page_}: ha redirigido')
+        ok(pg.locator('.lnote').count() == 1 and MSG['en'] in pg.locator('.lnote').inner_text(), f'{loc} {page_}: no sugiere el inglés'); ctx.close()
+    for loc in ('it-IT', 'ja-JP'):
+        ctx = br.new_context(locale=loc); pg = ctx.new_page(); pg.goto(BASE + '/en/'); pg.wait_for_timeout(300)
+        ok(pg.locator('.lnote').count() == 0, f'aviso con {loc} en /en/'); ctx.close()
     br.close()
 
 # 5) sitemap
