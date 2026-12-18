@@ -9,13 +9,15 @@ def block(t, lg):
     def store(app, aid, cls):  # 1/12/2026: las dos apps, en producción en Google Play y en la App Store (fuera la beta)
         b = STORE[lg]
         cc = {'es': 'es', 'en': 'us', 'fr': 'fr', 'de': 'de', 'pt': 'pt'}[lg]
+        hl = {'es': 'es', 'en': 'en', 'fr': 'fr', 'de': 'de', 'pt': 'pt-PT'}[lg]  # 18/12/2026: Google Play en el idioma de la página
         return (f'<div class="store"><h3>📱 {b["h"]}</h3><p>{b["p"]}</p>'
-                f'<div class="cta"><a class="btn {cls}" href="https://play.google.com/store/apps/details?id=com.mjcstudio.{app}" rel="noopener">{b["gp"]}</a>'
+                f'<div class="cta"><a class="btn {cls}" href="https://play.google.com/store/apps/details?id=com.mjcstudio.{app}&amp;hl={hl}" rel="noopener">{b["gp"]}</a>'
                 f'<a class="btn {cls}" href="https://apps.apple.com/{cc}/app/id{aid}" rel="noopener">{b["b"]}</a></div></div>')
     def dl(app, aid, cls):  # 17/12/2026: descarga a la vista nada más llegar a la app (el bloque «Descárgala ya» sigue al final)
         b = STORE[lg]
         cc = {'es': 'es', 'en': 'us', 'fr': 'fr', 'de': 'de', 'pt': 'pt'}[lg]
-        return (f'<div class="cta dl"><a class="btn {cls}" href="https://play.google.com/store/apps/details?id=com.mjcstudio.{app}" rel="noopener">{b["gp"]}</a>'
+        hl = {'es': 'es', 'en': 'en', 'fr': 'fr', 'de': 'de', 'pt': 'pt-PT'}[lg]  # 18/12/2026: Google Play en el idioma de la página
+        return (f'<div class="cta dl"><a class="btn {cls}" href="https://play.google.com/store/apps/details?id=com.mjcstudio.{app}&amp;hl={hl}" rel="noopener">{b["gp"]}</a>'
                 f'<a class="btn {cls}" href="https://apps.apple.com/{cc}/app/id{aid}" rel="noopener">{b["b"]}</a></div>')
     chips = lambda items: '<div class="chips">' + ''.join(f'<span>{c}</span>' for c in items) + '</div>'
     groups = lambda gs: '<div class="ggrp">' + ''.join(f'<div class="gg"><h4>{h}</h4>{chips(c)}</div>' for h, c in gs) + '</div>'  # 6.28: juegos por tipo, como en la app

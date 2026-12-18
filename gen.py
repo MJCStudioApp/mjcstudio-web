@@ -1,4 +1,4 @@
-# Genera la web estática de MJCStudio (portada, privacidad y soporte) en 4 idiomas.
+# Genera la web estática de MJCStudio (portada, privacidad y soporte) en 5 idiomas (es, en, fr, de, pt), una dirección por idioma.
 import os
 OUT = os.path.join(os.path.dirname(__file__), 'docs')
 LANGS = ['es', 'en', 'fr', 'de', 'pt']
@@ -21,55 +21,87 @@ DESC = {'es': 'Rondalia: juegos en grupo para la familia y los amigos, con un so
         'fr': 'Rondalia : des jeux en groupe pour la famille et les amis, avec un seul téléphone et sans internet. Lexpedition : vocabulaire d’anglais, d’allemand, de français et d’espagnol, du A1 au C2. Sans pub.',
         'de': 'Rondalia: Gruppenspiele für Familie und Freunde, mit nur einem Handy und ohne Internet. Lexpedition: Wortschatz für Englisch, Deutsch, Französisch und Spanisch, von A1 bis C2. Ohne Werbung.',
         'pt': 'Rondalia: jogos em grupo para a família e os amigos, com um só telemóvel e sem internet. Lexpedition: vocabulário de inglês, alemão, francês e espanhol, do A1 ao C2. Sem anúncios.'}
-URLS = {'home': 'https://mjcstudio.com/', 'priv': 'https://mjcstudio.com/privacidad/', 'sup': 'https://mjcstudio.com/soporte/'}
+
+# 18/12/2026 (SEO): una dirección por idioma. El español se queda en la raíz (x-default); cada página lleva solo su idioma.
+SITE = 'https://mjcstudio.com'
+PATHS = {'home': {'es': '/', 'en': '/en/', 'fr': '/fr/', 'de': '/de/', 'pt': '/pt/'},
+         'priv': {'es': '/privacidad/', 'en': '/en/privacy/', 'fr': '/fr/confidentialite/', 'de': '/de/datenschutz/', 'pt': '/pt/privacidade/'},
+         'sup': {'es': '/soporte/', 'en': '/en/support/', 'fr': '/fr/assistance/', 'de': '/de/support/', 'pt': '/pt/apoio/'}}
+URLS = {k: SITE + v['es'] for k, v in PATHS.items()}  # español (x-default)
+HTML_LANG = {'es': 'es', 'en': 'en', 'fr': 'fr', 'de': 'de', 'pt': 'pt-PT'}
+OG_LOCALE = {'es': 'es_ES', 'en': 'en_US', 'fr': 'fr_FR', 'de': 'de_DE', 'pt': 'pt_PT'}
+LANG_NAME = {'es': 'Español', 'en': 'English', 'fr': 'Français', 'de': 'Deutsch', 'pt': 'Português'}
+NAV_LABEL = {'es': 'Idioma', 'en': 'Language', 'fr': 'Langue', 'de': 'Sprache', 'pt': 'Idioma'}
+ON = {'es': 'en', 'en': 'on', 'fr': 'sur', 'de': 'auf', 'pt': 'no'}  # «MJCStudio en X» (solo aria-label)
+# Redirección de los enlaces antiguos (?lang=xx, y en la portada #rondalia-xx y la elección guardada del selector).
+# Solo en las páginas en español y en los alias: las de /en/, /fr/, /de/ y /pt/ nunca redirigen (sin bucles).
+REDIR_JS = ('<script>(function(){var A={%s},q=null,h=location.hash||"";'
+            'try{q=new URLSearchParams(location.search).get("lang")}catch(e){}'
+            'if(q&&A.hasOwnProperty(q)){location.replace(A[q]+h);return}%s})();</script>')
+HOME_EXTRA = ('if(q==="es")return;var m=/^#(?:rondalia|lexpedition)-(en|fr|de|pt)$/.exec(h);if(m){location.replace(A[m[1]]+h);return}'
+              'var s=null;try{s=localStorage.getItem("mjc-lang-sel")}catch(e){}if(s&&A.hasOwnProperty(s))location.replace(A[s]+h);')
 
 
-def L(d, tag='div'):
-    return ''.join(f'<{tag} data-l="{l}" lang="{l}">{d[l]}</{tag}>' for l in LANGS)
+def redir_js(key, home=False):
+    amap = ','.join(f'{l}:"{PATHS[key][l]}"' for l in LANGS if l != 'es')
+    return REDIR_JS % (amap, HOME_EXTRA if home else '')
 
 
-def page(key, root, body):
-    links = [('home', root), ('priv', root + 'privacidad/'), ('sup', root + 'soporte/')]
-    menu = ''.join(f'<a href="{h}"{" class=on" if k == key else ""}>' + ''.join(
-        f'<span data-l="{l}">{MENU[k][l]}</span>' for l in LANGS) + '</a>' for k, h in links)
-    metas = ''.join(f'<meta name="t-{l}" content="{TITLES[key][l]}">' for l in LANGS) + ''.join(f'<meta name="d-{l}" content="{DESC[l]}">' for l in LANGS)
-    ogt = OG_HOME if key == 'home' else TITLES[key]['es']
-    foot = L({'es': '© 2026 MJCStudio · Desarrollador independiente · España',
-              'en': '© 2026 MJCStudio · Independent developer · Spain',
-              'fr': '© 2026 MJCStudio · Développeur indépendant · Espagne',
-              'de': '© 2026 MJCStudio · Unabhängiger Entwickler · Spanien',
-              'pt': '© 2026 MJCStudio · Programador independente · Espanha'}, 'span')
+def page(key, lg, body):
+    P = PATHS[key]
+    links = [('home', PATHS['home'][lg]), ('priv', PATHS['priv'][lg]), ('sup', PATHS['sup'][lg])]
+    menu = ''.join(f'<a href="{h}"{" class=on" if k == key else ""}>{MENU[k][lg]}</a>' for k, h in links)
+    langs = ''.join(f'<a href="{P[l]}" hreflang="{l}" lang="{HTML_LANG[l]}" title="{LANG_NAME[l]}" data-set="{l}"'
+                    + (' aria-current="true"' if l == lg else '') + f'>{l.upper()}</a>' for l in LANGS)
+    alts = ''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{P[l]}">\n' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{SITE}{P["es"]}">\n'
+    url = SITE + P[lg]
+    ogt = (OG_HOME if lg == 'es' else 'MJCStudio · ' + T[lg]['h1']) if key == 'home' else TITLES[key][lg]
+    oglocs = f'<meta property="og:locale" content="{OG_LOCALE[lg]}">' + ''.join(f'<meta property="og:locale:alternate" content="{OG_LOCALE[l]}">' for l in LANGS if l != lg)
+    head_js = redir_js(key, key == 'home') + '\n' if lg == 'es' else ''
+    foot = {'es': '© 2026 MJCStudio · Desarrollador independiente · España',
+            'en': '© 2026 MJCStudio · Independent developer · Spain',
+            'fr': '© 2026 MJCStudio · Développeur indépendant · Espagne',
+            'de': '© 2026 MJCStudio · Unabhängiger Entwickler · Spanien',
+            'pt': '© 2026 MJCStudio · Programador independente · Espanha'}[lg]
+    on = ON[lg]
     return f'''<!doctype html>
-<html lang="es" data-lang="es">
+<html lang="{HTML_LANG[lg]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{TITLES[key]['es']}</title>
-{metas}
-<meta name="description" content="{DESC['es']}">
-<link rel="canonical" href="{URLS[key]}">
-<meta property="og:type" content="website">
+{head_js}<title>{TITLES[key][lg]}</title>
+<meta name="description" content="{DESC[lg]}">
+<link rel="canonical" href="{url}">
+{alts}<meta property="og:type" content="website">
 <meta property="og:site_name" content="MJCStudio">
-<meta property="og:url" content="{URLS[key]}">
+<meta property="og:url" content="{url}">
 <meta property="og:title" content="{ogt}">
-<meta property="og:description" content="{DESC['es']}">
-<link rel="icon" href="{root}favicon.png">
-<link rel="apple-touch-icon" href="{root}img/apple-touch-icon.png">
-<link rel="stylesheet" href="{root}site.css">
+<meta property="og:description" content="{DESC[lg]}">
+{oglocs}
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <header><div class="wrap" style="max-width:860px;margin:0 auto">
-<a class="logo" href="{root}"><img src="{root}img/mjcstudio.png" alt="MJCStudio" height="64"></a>
-<nav class="langs" aria-label="Idioma / Language"><button data-set="es">ES</button><button data-set="en">EN</button><button data-set="fr">FR</button><button data-set="de">DE</button><button data-set="pt">PT</button></nav>
+<a class="logo" href="{PATHS['home'][lg]}"><img src="/img/mjcstudio.png" alt="MJCStudio" height="64"></a>
+<nav class="langs" aria-label="{NAV_LABEL[lg]}">{langs}</nav>
 </div><div class="wrap" style="max-width:860px;margin:0 auto;padding:0"><nav class="menu">{menu}</nav></div></header>
 <main><div class="wrap">
 {body}
 </div></main>
-<footer><div class="wrap">{foot} · <a href="{root}privacidad/">{''.join(f'<span data-l="{l}">{MENU["priv"][l]}</span>' for l in LANGS)}</a> · <a href="{root}soporte/">{''.join(f'<span data-l="{l}">{MENU["sup"][l]}</span>' for l in LANGS)}</a> · <a href="https://x.com/MJCStudioApp" rel="noopener" aria-label="MJCStudio en X">𝕏 @MJCStudioApp</a> · <a href="https://www.instagram.com/mjcstudio.app/" rel="noopener" aria-label="MJCStudio en Instagram">📷 mjcstudio.app</a> · <a href="https://x.com/Rondalia" rel="noopener" aria-label="Rondalia en X">𝕏 @Rondalia</a> · <a href="https://www.instagram.com/rondalia.app/" rel="noopener" aria-label="Rondalia en Instagram">📷 rondalia.app</a> · <a href="https://www.tiktok.com/@rondalia.app" rel="noopener" aria-label="Rondalia en TikTok">🎵 TikTok rondalia.app</a></div></footer>
-<script src="{root}lang.js"></script>
+<footer><div class="wrap"><span>{foot}</span> · <a href="{PATHS['priv'][lg]}">{MENU["priv"][lg]}</a> · <a href="{PATHS['sup'][lg]}">{MENU["sup"][lg]}</a> · <a href="https://x.com/MJCStudioApp" rel="noopener" aria-label="MJCStudio {on} X">𝕏 @MJCStudioApp</a> · <a href="https://www.instagram.com/mjcstudio.app/" rel="noopener" aria-label="MJCStudio {on} Instagram">📷 mjcstudio.app</a> · <a href="https://x.com/Rondalia" rel="noopener" aria-label="Rondalia {on} X">𝕏 @Rondalia</a> · <a href="https://www.instagram.com/rondalia.app/" rel="noopener" aria-label="Rondalia {on} Instagram">📷 rondalia.app</a> · <a href="https://www.tiktok.com/@rondalia.app" rel="noopener" aria-label="Rondalia {on} TikTok">🎵 TikTok rondalia.app</a></div></footer>
+<script src="/lang.js"></script>
 </body>
 </html>
 '''
+
+
+def alias(key):
+    """Alias antiguo (/privacy, /support…): lleva a la página en español, o a la del idioma si trae ?lang=xx."""
+    t = SITE + PATHS[key]['es']
+    return (f'<!doctype html><html lang="es"><meta charset="utf-8"><title>MJCStudio</title><link rel="canonical" href="{t}">'
+            f'{redir_js(key)}<meta http-equiv="refresh" content="0;url={PATHS[key]["es"]}"><a href="{PATHS[key]["es"]}">{t}</a></html>\n')
 
 
 # ---------- PORTADA ----------
@@ -299,11 +331,22 @@ Lexpedition: <a class="mail" href="mailto:lexpedition@mjcstudio.com">lexpedition
 <p><strong>Preciso de internet?</strong><br>Não para jogar ou estudar. Só para comprar ou restaurar a compra.</p>'''}
 
 import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from home_mk import home
-for key, root, content, path in [('home', './', home, 'index.html'), ('priv', '../', priv, 'privacidad/index.html'),
-                                 ('sup', '../', sup, 'soporte/index.html')]:
-    body = L({l: content[l].replace('src="img/', f'src="{root}img/') for l in LANGS})
-    open(os.path.join(OUT, path), 'w', encoding='utf-8').write(page(key, root, body))
+from home_mk import home, T
+CONTENT = {'home': home, 'priv': priv, 'sup': sup}
+for key, content in CONTENT.items():
+    for lg in LANGS:
+        body = content[lg].replace('src="img/', 'src="/img/').replace('href="../privacidad/"', f'href="{PATHS["priv"][lg]}"')
+        d = os.path.join(OUT, PATHS[key][lg].strip('/'))
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page(key, lg, body))
+for path, key in [('privacy', 'priv'), ('privacy-policy', 'priv'), ('support', 'sup'), ('contact', 'sup')]:
+    os.makedirs(os.path.join(OUT, path), exist_ok=True)
+    open(os.path.join(OUT, path, 'index.html'), 'w', encoding='utf-8').write(alias(key))
 open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8').write('User-agent: *\nAllow: /\n\nSitemap: https://mjcstudio.com/sitemap.xml\n')
-open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{u}</loc></url>\n' for u in URLS.values()) + '</urlset>\n')
+sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+for key in PATHS:
+    alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{PATHS[key][l]}"/>' for l in LANGS) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{PATHS[key]["es"]}"/>'
+    for lg in LANGS:
+        sm.append(f'<url><loc>{SITE}{PATHS[key][lg]}</loc>{alt}</url>')
+open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(sm) + '\n</urlset>\n')
 print('ok')

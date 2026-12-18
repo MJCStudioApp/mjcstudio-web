@@ -8,8 +8,9 @@ header{background:var(--navy);color:#fff;padding:18px 16px 22px}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0}
 .logo img{height:64px;width:auto;display:block}
 nav.langs{display:flex;gap:6px}
-nav.langs button{font:inherit;font-size:.85rem;font-weight:700;border:1.5px solid #ffffff55;background:transparent;color:#fff;border-radius:999px;padding:4px 10px;cursor:pointer}
-nav.langs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+nav.langs a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-size:.85rem;font-weight:700;border:1.5px solid #ffffff55;background:transparent;color:#fff;border-radius:999px;padding:0 10px;text-decoration:none}
+nav.langs a[aria-current=true]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+nav.langs a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 nav.menu{display:flex;gap:16px;margin-top:10px;flex-wrap:wrap}
 nav.menu a{color:#fff;text-decoration:none;font-weight:600;opacity:.85}
 nav.menu a.on{opacity:1;border-bottom:2px solid var(--gold)}
@@ -31,8 +32,6 @@ ul{padding-left:20px}
 footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--muted);font-size:.9rem}
 footer a{color:var(--muted)}
 .updated{color:var(--muted);font-size:.9rem}
-[data-l]{display:none}
-html[data-lang=es] [data-l=es],html[data-lang=en] [data-l=en],html[data-lang=fr] [data-l=fr],html[data-lang=de] [data-l=de],html[data-lang=pt] [data-l=pt]{display:revert}
 .hero{padding-top:4px}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 8px}
 .btn{display:inline-block;text-decoration:none;font-weight:800;border-radius:999px;padding:11px 18px;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18)}
@@ -83,3 +82,12 @@ a[href^="https://x.com"],a[href^="https://www.instagram.com"],a[href^="https://w
 .cta.dl .btn{min-height:48px}
 .about{margin:26px 0 0}
 .about p{color:var(--muted)}
+
+/* 18/12/2026: una dirección por idioma; aviso discreto de idioma (sin redirigir) */
+.lnote{max-width:860px;margin:12px auto 0;padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:.95rem}
+@media(max-width:891px){.lnote{margin:12px 16px 0}}
+.lnote p{margin:0;flex:1 1 220px;color:var(--ink)}
+.lbtns{display:flex;flex-wrap:wrap;gap:8px}
+.lnote .go,.lnote .stay{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+.lnote .go{background:var(--navy);color:#fff;text-decoration:none;border:2px solid var(--navy)}
+.lnote .stay{background:#fff;color:var(--navy);border:2px solid var(--navy)}

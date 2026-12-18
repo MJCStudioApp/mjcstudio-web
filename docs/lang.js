@@ -1,7 +1,51 @@
-(function(){var L=['es','en','fr','de','pt'];var h=document.documentElement;
-function pick(){try{var q=new URLSearchParams(location.search).get('lang');if(L.indexOf(q)>=0)return q;var s=localStorage.getItem('mjc-lang');if(L.indexOf(s)>=0)return s}catch(e){}
-var n=((navigator.languages&&navigator.languages[0])||navigator.language||'es').slice(0,2).toLowerCase();if(n==='ca'||n==='gl'||n==='eu')n='es';return L.indexOf(n)>=0?n:'en'}
-function set(l){h.setAttribute('data-lang',l);h.lang=l;try{localStorage.setItem('mjc-lang',l)}catch(e){}
-document.querySelectorAll('nav.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});
-var t=document.querySelector('meta[name=t-'+l+']');if(t)document.title=t.content;var d=document.querySelector('meta[name=d-'+l+']'),m=document.querySelector('meta[name=description]');if(d&&m)m.setAttribute('content',d.content)}
-set(pick());document.addEventListener('click',function(e){var b=e.target.closest('[data-set]');if(b)set(b.dataset.set)})})();
+/* 18/12/2026: una dirección por idioma (/, /en/, /fr/, /de/, /pt/).
+   - El selector son enlaces reales; al tocarlo se recuerda la elección (única cosa que se guarda: "mjc-lang-sel").
+   - Aviso discreto si el idioma elegido (o, si no hay elección, el del navegador) es otro de los 5: nunca redirige solo.
+   - La redirección de enlaces antiguos (?lang=xx) y de la elección guardada en la portada va en el <head> de las páginas en español. */
+(function () {
+  var K = 'mjc-lang-sel', L = ['es', 'en', 'fr', 'de', 'pt'], d = document;
+  var P = (d.documentElement.getAttribute('lang') || 'es').slice(0, 2);
+  function put(l) { try { localStorage.setItem(K, l) } catch (e) {} }
+  function get() { try { return localStorage.getItem(K) } catch (e) { return null } }
+  try { localStorage.removeItem('mjc-lang') } catch (e) {} // la web anterior guardaba aquí el idioma del navegador, sin elegirlo
+  d.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('[data-set]') : null;
+    if (a) put(a.getAttribute('data-set'));
+  });
+
+  var s = get(), pref = s;
+  if (L.indexOf(pref) < 0) {
+    pref = ((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
+    if (pref === 'ca' || pref === 'gl' || pref === 'eu') pref = 'es';
+  }
+  if (L.indexOf(pref) < 0 || pref === P) return;
+  var alt = d.querySelector('link[rel="alternate"][hreflang="' + pref + '"]'), main = d.querySelector('main');
+  if (!alt || !main) return;
+
+  var N = {
+    es: { es: 'español', en: 'inglés', fr: 'francés', de: 'alemán', pt: 'portugués' },
+    en: { es: 'Spanish', en: 'English', fr: 'French', de: 'German', pt: 'Portuguese' },
+    fr: { es: 'espagnol', en: 'anglais', fr: 'français', de: 'allemand', pt: 'portugais' },
+    de: { es: 'Spanisch', en: 'Englisch', fr: 'Französisch', de: 'Deutsch', pt: 'Portugiesisch' },
+    pt: { es: 'espanhol', en: 'inglês', fr: 'francês', de: 'alemão', pt: 'português' }
+  };
+  var T = {
+    es: ['Esta página también está en español.', 'Ver en español', 'Seguir en '],
+    en: ['This page is also available in English.', 'View in English', 'Stay in '],
+    fr: ['Cette page existe aussi en français.', 'Voir en français', 'Rester en '],
+    de: ['Diese Seite gibt es auch auf Deutsch.', 'Auf Deutsch ansehen', 'Auf %s bleiben'],
+    pt: ['Esta página também está em português.', 'Ver em português', 'Continuar em ']
+  }[pref];
+  var stay = T[2].indexOf('%s') >= 0 ? T[2].replace('%s', N[pref][P]) : T[2] + N[pref][P];
+
+  var box = d.createElement('aside'), p = d.createElement('p'), go = d.createElement('a'), st = d.createElement('button');
+  box.className = 'lnote'; box.setAttribute('lang', pref === 'pt' ? 'pt-PT' : pref); box.setAttribute('aria-label', T[0]);
+  p.textContent = '🌐 ' + T[0];
+  go.href = alt.getAttribute('href').replace(/^https?:\/\/[^\/]+/, '') + (location.hash || ''); go.className = 'go'; go.setAttribute('hreflang', pref);
+  go.setAttribute('data-set', pref); go.textContent = T[1];
+  st.type = 'button'; st.className = 'stay'; st.setAttribute('data-set', P); st.textContent = stay;
+  st.addEventListener('click', function () { box.parentNode && box.parentNode.removeChild(box) });
+  var w = d.createElement('div'); w.className = 'lbtns'; w.appendChild(go); w.appendChild(st);
+  box.appendChild(p); box.appendChild(w);
+  main.parentNode.insertBefore(box, main);
+})();
