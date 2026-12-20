@@ -129,7 +129,7 @@ T['es'] = dict(
       ('⚔️', 'Duelo para dos', '¿Sois dos? En Palabrea, Cálculo, Adivina el número y Llega al número jugáis a la vez con la pantalla dividida, cada uno con el reto de su nivel. Gana quien sume más puntos.'),
       ('📚', 'Más de 6.000 retos', 'Más de 2.000 preguntas por idioma, cientos de palabras, mímicas y categorías, y todo el contenido revisado para que sea apto para niños. En Ajustes ves cuánto contenido tiene cada juego.'),
       ('🧒', 'También para jugar solo', 'Preguntas, Abecedario, Letra al vuelo, Palabrea, Adivina la palabra, Cálculo, Banderas, Adivina el número y Llega al número sirven para practicar y aprender con un solo jugador. Con el reto de partida y tu récord de aciertos seguidos, siempre hay algo que superar.'),
-      ('🏆', 'Marcador y turnos', 'La app lleva los puntos, los turnos y el tiempo, para que vosotros solo os preocupéis de pasarlo bien, en familia o con amigos. Elegid partida corta, larga o sin límite: al acabar, el marcador dice cómo ha quedado.'),
+      ('🏆', 'Marcador y turnos', 'La app lleva los puntos, los turnos y el tiempo, para que vosotros solo os preocupéis de pasarlo bien, en familia o con amigos. Elegid partida exprés, corta, larga o sin límite (con mucha gente, la exprés sale sola): al acabar, el marcador dice cómo ha quedado.'),
       ('💬', 'Para conoceros mejor', 'No todo es competir: ¿Qué prefieres?, Conocernos e Historia encadenada abren conversaciones para descubrir gustos, recuerdos y anécdotas de los demás.'),
       ('🌱', 'En crecimiento', 'Rondalia se actualiza con juegos nuevos, más preguntas y sets para las fechas especiales del año, con su propio estilo visual. La app te avisa de cada versión nueva y te cuenta sus novedades, y desde ella puedes sugerirnos juegos.')],
  r_a1='Pantalla de inicio de Rondalia', r_a2='Juego del Abecedario en Rondalia',
@@ -171,7 +171,7 @@ T['en'] = dict(
       ('⚔️', 'A duel for two', 'Just the two of you? In Wordsmithing, Mental Math, Guess the Number and Reach the Number you play at the same time on a split screen, each with a challenge at your own level. Whoever scores more points wins.'),
       ('📚', 'More than 6,000 challenges', 'Over 2,000 questions per language, hundreds of words, charades and categories, all checked to be child-friendly. Settings shows how much content each game has.'),
       ('🧒', 'Solo play too', 'Quiz, Alphabet Wheel, Letter Rush, Wordsmithing, Guess the Word, Mental Math, Flags, Guess the Number and Reach the Number are great for practising and learning on your own. With the game challenge and your record of correct answers in a row, there\'s always something to beat.'),
-      ('🏆', 'Scores and turns', 'The app keeps the score, turns and time, so all you have to do is have fun, with family or friends. Pick a short game, a long one or no limit: at the end, the scoreboard shows how it went.'),
+      ('🏆', 'Scores and turns', 'The app keeps the score, turns and time, so all you have to do is have fun, with family or friends. Pick an express, short or long game, or no limit (with lots of people, express is the default): at the end, the scoreboard shows how it went.'),
       ('💬', 'Get to know each other better', 'It is not all about winning: Would You Rather?, Get to Know You and Story Chain spark conversations to discover the tastes, memories and stories of the people around you.'),
       ('🌱', 'Growing', 'Rondalia gets updates with new games, more questions and sets for special times of the year, each with its own visual style. The app lets you know about each new version and what is new, and you can suggest games from it.')],
  r_a1='Rondalia home screen', r_a2='Alphabet Wheel in Rondalia',
@@ -213,7 +213,7 @@ T['fr'] = dict(
       ('⚔️', 'Un duel à deux', 'Vous êtes deux ? Dans Motine, Calcul mental, Devine le nombre et Atteins le nombre, jouez en même temps sur écran partagé, chacun avec un défi à son niveau. Le plus de points gagne.'),
       ('📚', 'Plus de 6 000 défis', 'Plus de 2 000 questions par langue, des centaines de mots, de mimes et de catégories, tout vérifié pour convenir aux enfants. Les Réglages montrent le contenu de chaque jeu.'),
       ('🧒', 'Aussi pour jouer seul', 'Quiz, Roue de l\'alphabet, Lettre éclair, Motine, Devine le mot, Calcul mental, Drapeaux, Devine le nombre et Atteins le nombre permettent de s\'entraîner et d\'apprendre en solo. Avec le défi de partie et ton record de bonnes réponses d\'affilée, il y a toujours quelque chose à battre.'),
-      ('🏆', 'Score et tours', 'L\'appli compte les points, les tours et le temps : vous n\'avez plus qu\'à vous amuser, en famille ou entre amis. Partie courte, longue ou sans limite : à la fin, le tableau des scores donne le résultat.'),
+      ('🏆', 'Score et tours', 'L\'appli compte les points, les tours et le temps : vous n\'avez plus qu\'à vous amuser, en famille ou entre amis. Partie express, courte, longue ou sans limite (à beaucoup, l\'express est choisie d\'office) : à la fin, le tableau des scores donne le résultat.'),
       ('💬', 'Pour mieux se connaître', 'Il n\'y a pas que la compétition : Tu préfères ?, Faisons connaissance et Histoire à la chaîne lancent des conversations pour découvrir les goûts, les souvenirs et les anecdotes des autres.'),
       ('🌱', 'En croissance', 'Rondalia reçoit des mises à jour avec de nouveaux jeux, plus de questions et des packs pour les moments forts de l\'année, chacun avec son propre style visuel. L\'appli te prévient à chaque nouvelle version et te présente ses nouveautés, et tu peux nous y proposer des jeux.')],
  r_a1="Écran d'accueil de Rondalia", r_a2="Roue de l'alphabet dans Rondalia",
@@ -255,7 +255,7 @@ T['de'] = dict(
       ('⚔️', 'Duell zu zweit', 'Nur ihr zwei? In Wörteln, Kopfrechnen, Zahlenraten und Triff die Zahl spielt ihr gleichzeitig auf geteiltem Bildschirm, jeder mit einer Aufgabe auf seinem Niveau. Wer mehr Punkte holt, gewinnt.'),
       ('📚', 'Über 6.000 Aufgaben', 'Über 2.000 Fragen pro Sprache, Hunderte Wörter, Pantomimen und Kategorien – alles kindgerecht geprüft. In den Einstellungen siehst du, wie viel Inhalt jedes Spiel hat.'),
       ('🧒', 'Auch allein spielbar', 'Quiz, Buchstabenrad, Buchstabenblitz, Wörteln, Wörterraten, Kopfrechnen, Flaggen, Zahlenraten und Triff die Zahl eignen sich zum Üben und Lernen mit nur einem Spieler. Mit der Herausforderung und deinem Rekord an richtigen Antworten in Folge gibt es immer etwas zu schlagen.'),
-      ('🏆', 'Punkte und Runden', 'Die App zählt Punkte, Runden und Zeit – ihr müsst nur noch Spaß haben, mit der Familie oder mit Freunden. Kurze Partie, lange Partie oder ohne Limit: Am Ende zeigt die Punktetabelle, wie es ausgegangen ist.'),
+      ('🏆', 'Punkte und Runden', 'Die App zählt Punkte, Runden und Zeit – ihr müsst nur noch Spaß haben, mit der Familie oder mit Freunden. Blitzpartie, kurze oder lange Partie oder ohne Limit (mit vielen Leuten ist die Blitzpartie vorausgewählt): Am Ende zeigt die Punktetabelle, wie es ausgegangen ist.'),
       ('💬', 'Einander besser kennenlernen', 'Es geht nicht nur ums Gewinnen: Was wäre dir lieber?, Kennenlernen und Kettengeschichte bringen Gespräche in Gang, in denen ihr Vorlieben, Erinnerungen und Anekdoten der anderen entdeckt.'),
       ('🌱', 'Wachsende App', 'Rondalia bekommt Updates mit neuen Spielen, mehr Fragen und Paketen für besondere Zeiten im Jahr, jeweils mit eigenem Stil. Die App sagt dir bei jeder neuen Version Bescheid und zeigt, was neu ist, und du kannst uns darin Spiele vorschlagen.')],
  r_a1='Startbildschirm von Rondalia', r_a2='Buchstabenrad in Rondalia',
@@ -298,7 +298,7 @@ T['pt'] = dict(
       ('⚔️', 'Duelo a dois', 'São dois? Na Palavreia, no Cálculo, no Adivinha o número e no Chega ao número jogam ao mesmo tempo com o ecrã dividido, cada um com o desafio do seu nível. Ganha quem somar mais pontos.'),
       ('📚', 'Mais de 6000 desafios', 'Mais de 2000 perguntas por idioma, adaptadas a Portugal, centenas de palavras, mímicas e categorias, e todo o conteúdo revisto para ser adequado a crianças. Nas Definições vês quanto conteúdo tem cada jogo.'),
       ('🧒', 'Também para jogar sozinho', 'Perguntas, Abecedário, Letra a voar, Palavreia, Adivinha a palavra, Cálculo, Bandeiras, Adivinha o número e Chega ao número servem para praticar e aprender com um só jogador. Com o desafio de partida e o teu recorde de respostas certas seguidas, há sempre algo para superar.'),
-      ('🏆', 'Pontuação e vezes', 'A app conta os pontos, as vezes e o tempo, para que vocês só tenham de se divertir, em família ou com amigos. Escolham partida curta, longa ou sem limite: no fim, a pontuação mostra como ficou.'),
+      ('🏆', 'Pontuação e vezes', 'A app conta os pontos, as vezes e o tempo, para que vocês só tenham de se divertir, em família ou com amigos. Escolham partida expressa, curta, longa ou sem limite (com muita gente, a expressa vem escolhida): no fim, a pontuação mostra como ficou.'),
       ('💬', 'Para se conhecerem melhor', 'Nem tudo é competir: O que preferes?, Conhecermo-nos e História encadeada abrem conversas para descobrir gostos, memórias e histórias dos outros.'),
       ('🌱', 'Em crescimento', 'A Rondalia recebe atualizações com jogos novos, mais perguntas e coleções para as datas especiais do ano, com o seu próprio estilo visual. A app avisa-te de cada versão nova e conta-te as novidades, e podes sugerir-nos jogos a partir dela.')],
  r_a1='Ecrã inicial da Rondalia', r_a2='Jogo do Abecedário na Rondalia',
@@ -468,6 +468,25 @@ for _lg, (_h, _d, _new, _chip, (_th, _tx)) in NEW634.items():
 ALT634 = {'es': 'A la de tres: «¿Quién de la mesa…?»', 'en': 'Point on Three: “Who at the table…?”', 'fr': 'Pointez à trois : « Qui, autour de la table… ? »', 'de': 'Auf drei zeigen: „Wer am Tisch …?“', 'pt': 'Aponta ao três: «Quem da mesa…?»'}
 for _lg, _a in ALT634.items():
     T[_lg]['r_a4'] = _a
+
+# 6.39: juego nuevo «Parejas» (cuarto del grupo Memoria, el último, como en la app). Primero en la lista como «Nuevo:»;
+# «A la de tres» (6.34) deja de anunciarse como nuevo. La partida exprés va en «Marcador y turnos» (arriba, en cada idioma).
+NEW639 = {
+ 'es': ('Nuevo: Parejas', 'El juego de memoria de toda la vida: destapa dos cartas y encuentra las parejas. En el nivel 4, parejas de saber (monumentos, inventos, expresiones…). A solas, en grupo o en duelo, cada uno a su nivel.', 'Nuevo: ', '🃏 Parejas'),
+ 'en': ('New: Find the Pairs', 'The classic memory game: flip two cards and find the matching pairs. At level 4, knowledge pairs (landmarks, inventions, idioms…). On your own, in a group or as a duel, each at their own level.', 'New: ', '🃏 Find the Pairs'),
+ 'fr': ('Nouveau : Chasse aux paires', 'Le jeu de mémoire de toujours : retourne deux cartes et trouve les paires. Au niveau 4, des paires de culture (monuments, inventions, expressions…). Seul, à plusieurs ou en duel, chacun à son niveau.', 'Nouveau : ', '🃏 Chasse aux paires'),
+ 'de': ('Neu: Paare finden', 'Das Gedächtnisspiel, das alle kennen: Deck zwei Karten auf und finde die Paare. Auf Level 4 Wissenspaare (Wahrzeichen, Erfindungen, Redewendungen …). Allein, in der Gruppe oder im Duell, jeder auf seiner Stufe.', 'Neu: ', '🃏 Paare finden'),
+ 'pt': ('Novo: Caça aos pares', 'O jogo de memória de sempre: vira duas cartas e encontra os pares. No nível 4, pares de saber (monumentos, invenções, expressões…). Sozinho, em grupo ou em duelo, cada um no seu nível.', 'Novo: ', '🃏 Caça aos pares'),
+}
+for _lg, (_h, _d, _new, _chip) in NEW639.items():
+    _t = T[_lg]
+    assert _t['r_f'][0][1].startswith(_new), 'sin «Nuevo» anterior: ' + _lg
+    _t['r_f'] = [('🃏', _h, _d)] + [(i, (h[len(_new):] if n == 0 else h), x) for n, (i, h, x) in enumerate(_t['r_f'])]
+    _gg = list(_t['r_gg'])
+    _k = [n for n, (g, ids) in enumerate(_gg) if g.startswith('👀')]
+    assert len(_k) == 1, 'grupo Memoria: ' + _lg
+    _gg[_k[0]] = (_gg[_k[0]][0], _gg[_k[0]][1] + [_chip])
+    _t['r_gg'] = _gg
 
 for _t in T.values():
     _t['r_f'] = [(i, h[:1].upper() + h[1:], x) for i, h, x in _t['r_f']]
