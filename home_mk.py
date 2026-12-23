@@ -378,11 +378,11 @@ for _lg, _d in NEW626.items():
 
 # 6.27: modo rápido (primero en la lista) y su captura; «¿Verdad o broma?» deja de anunciarse como nuevo
 QUICK627 = {
- 'es': ('Nuevo: modo rápido', 'Decid cuántos sois y el nivel, y la rueda elige un juego con puntos: sin escribir nombres ni tocar ajustes. Para jugar con nombres, nivel propio y las cinco formas de jugar, pasad a «Personalizado» con un toque.', 'Modo rápido de Rondalia: cuántos jugáis, nivel y «¡A jugar!»', 'Nuevo: '),
- 'en': ('New: quick mode', 'Say how many you are and the level, and the wheel picks a game with points: no names to type, no settings. For names, individual levels and the five ways to play, switch to “Custom” with one tap.', 'Rondalia quick mode: number of players, level and “Let’s play!”', 'New: '),
- 'fr': ('Nouveau : mode rapide', 'Dites combien vous êtes et le niveau, et la roue choisit un jeu à points : ni prénoms à écrire ni réglages. Pour les prénoms, le niveau de chacun et les cinq façons de jouer, passez en « Personnalisé » d’un geste.', 'Mode rapide de Rondalia : nombre de joueurs, niveau et « On joue ! »', 'Nouveau : '),
- 'de': ('Neu: Schnellmodus', 'Sagt, wie viele ihr seid und die Stufe, und das Rad wählt ein Spiel mit Punkten: ohne Namen und Einstellungen. Für Namen, eigene Stufen und die fünf Spielarten wechselt ihr mit einem Tipp zu „Individuell“.', 'Schnellmodus von Rondalia: Spielerzahl, Stufe und „Los geht’s!“', 'Neu: '),
- 'pt': ('Novo: modo rápido', 'Digam quantos são e o nível, e a roda escolhe um jogo com pontos: sem escrever nomes nem mexer em definições. Para nomes, nível de cada um e as cinco formas de jogar, passem para «Personalizado» com um toque.', 'Modo rápido da Rondalia: número de jogadores, nível e «A jogar!»', 'Novo: ')}
+ 'es': ('Nuevo: modo rápido', 'Decid cuántos sois y el nivel, y la rueda elige el juego, o lo elegís vosotros: sin escribir nombres ni tocar ajustes. Para jugar con nombres, nivel propio y las cinco formas de jugar, pasad a «Personalizado» con un toque.', 'Modo rápido de Rondalia: cuántos jugáis, nivel, «Ayúdame a elegir», «La rueda elige» y «Elige tú»', 'Nuevo: '),
+ 'en': ('New: quick mode', 'Say how many you are and the level, and the wheel picks the game, or you choose it yourselves: no names to type, no settings. For names, individual levels and the five ways to play, switch to “Custom” with one tap.', 'Rondalia quick mode: number of players, level, “Help me choose”, “Wheel picks” and “You pick”', 'New: '),
+ 'fr': ('Nouveau : mode rapide', 'Dites combien vous êtes et le niveau, et la roue choisit le jeu, ou vous le choisissez vous-mêmes : ni prénoms à écrire ni réglages. Pour les prénoms, le niveau de chacun et les cinq façons de jouer, passez en « Personnalisé » d’un geste.', 'Mode rapide de Rondalia : nombre de joueurs, niveau, « Aide-moi à choisir », « La roue choisit » et « À toi de choisir »', 'Nouveau : '),
+ 'de': ('Neu: Schnellmodus', 'Sagt, wie viele ihr seid und die Stufe, und das Rad wählt das Spiel – oder ihr wählt es selbst: ohne Namen und Einstellungen. Für Namen, eigene Stufen und die fünf Spielarten wechselt ihr mit einem Tipp zu „Individuell“.', 'Schnellmodus von Rondalia: Spielerzahl, Stufe, „Hilf mir wählen“, „Das Rad wählt“ und „Du wählst“', 'Neu: '),
+ 'pt': ('Novo: modo rápido', 'Digam quantos são e o nível, e a roda escolhe o jogo, ou escolhem vocês: sem escrever nomes nem mexer em definições. Para nomes, nível de cada um e as cinco formas de jogar, passem para «Personalizado» com um toque.', 'Modo rápido da Rondalia: número de jogadores, nível, «Ajuda-me a escolher», «A roda escolhe» e «Escolhe tu»', 'Novo: ')}
 for _lg, (_h, _d, _alt, _new) in QUICK627.items():
     _t = T[_lg]
     assert any(f[1].startswith(_new) for f in _t['r_f']), 'sin «Nuevo» anterior: ' + _lg
@@ -485,6 +485,25 @@ for _lg, (_h, _d, _new, _chip) in NEW639.items():
     _gg = list(_t['r_gg'])
     _k = [n for n, (g, ids) in enumerate(_gg) if g.startswith('👀')]
     assert len(_k) == 1, 'grupo Memoria: ' + _lg
+    _gg[_k[0]] = (_gg[_k[0]][0], _gg[_k[0]][1] + [_chip])
+    _t['r_gg'] = _gg
+
+# 6.41: juego nuevo «Disimula en la mesa» (último del grupo Actuar y adivinar, como en la app). Primero en la lista como «Nuevo:»;
+# «Parejas» (6.39) deja de anunciarse como nuevo. «Más de 20 juegos» sigue siendo cierto (24).
+NEW641 = {
+ 'es': ('Nuevo: Disimula en la mesa', 'Cada uno recibe una misión secreta y la hace durante la comida sin que se note, mientras los demás intentan descubrirla. No hay turnos: la partida sigue en marcha mientras charláis o jugáis a otros juegos, y al final se destapan todas las misiones. De 2 en adelante.', 'Nuevo: ', '🤫 Disimula en la mesa'),
+ 'en': ('New: Act Casual at the Table', 'Everyone gets a secret mission and carries it out during the meal without anyone noticing, while the others try to work it out. No turns: it keeps running while you chat or play other games, and at the end every mission is revealed. For 2 or more.', 'New: ', '🤫 Act Casual at the Table'),
+ 'fr': ('Nouveau : À table, fais comme si !', 'Chacun reçoit une mission secrète et l’accomplit pendant le repas, l’air de rien, pendant que les autres essaient de la découvrir. Pas de tours : la partie continue pendant que vous discutez ou jouez à autre chose et, à la fin, toutes les missions sont dévoilées. À partir de 2.', 'Nouveau : ', '🤫 À table, fais comme si !'),
+ 'de': ('Neu: Unauffällig am Tisch', 'Jeder bekommt eine geheime Mission und erfüllt sie beim Essen, ohne dass es jemand merkt – und die anderen versuchen, sie herauszufinden. Niemand ist an der Reihe: Das Spiel läuft weiter, während ihr plaudert oder etwas anderes spielt, und am Ende werden alle Missionen aufgedeckt. Ab 2 Personen.', 'Neu: ', '🤫 Unauffällig am Tisch'),
+ 'pt': ('Novo: Disfarça à mesa', 'Cada um recebe uma missão secreta e cumpre-a durante a refeição sem dar nas vistas, enquanto os outros tentam descobri-la. Não há vezes: a partida continua enquanto conversam ou jogam a outros jogos e, no fim, todas as missões são reveladas. A partir de 2.', 'Novo: ', '🤫 Disfarça à mesa'),
+}
+for _lg, (_h, _d, _new, _chip) in NEW641.items():
+    _t = T[_lg]
+    assert _t['r_f'][0][1].startswith(_new), 'sin «Nuevo» anterior: ' + _lg
+    _t['r_f'] = [('🤫', _h, _d)] + [(i, (h[len(_new):] if n == 0 else h), x) for n, (i, h, x) in enumerate(_t['r_f'])]
+    _gg = list(_t['r_gg'])
+    _k = [n for n, (g, ids) in enumerate(_gg) if g.startswith('🎭')]
+    assert len(_k) == 1, 'grupo Actuar y adivinar: ' + _lg
     _gg[_k[0]] = (_gg[_k[0]][0], _gg[_k[0]][1] + [_chip])
     _t['r_gg'] = _gg
 
