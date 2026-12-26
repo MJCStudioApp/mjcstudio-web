@@ -507,6 +507,19 @@ for _lg, (_h, _d, _new, _chip) in NEW641.items():
     _gg[_k[0]] = (_gg[_k[0]][0], _gg[_k[0]][1] + [_chip])
     _t['r_gg'] = _gg
 
+# 6.42: «Con tablero» de El despistado (WEB-012). La web no tiene apartado propio del juego: la frase va en «Todos contra todos», que ya lo nombra.
+CON642 = {'es': ' Y ahora, también con tablero: 12 palabras a la vista y una es la secreta.',
+          'en': ' And it now comes with a board too: 12 words in view and one is the secret word.',
+          'fr': ' Et il se joue aussi avec plateau : 12 mots sous les yeux, dont le mot secret.',
+          'de': ' Neu auch mit Tafel: 12 Wörter liegen offen, eines davon ist das geheime.',
+          'pt': ' E agora também com tabuleiro: 12 palavras à vista e uma é a secreta.'}
+for _lg, _x in CON642.items():
+    _t = T[_lg]
+    _k = [n for n, f in enumerate(_t['r_f']) if f[0] == '🏆']
+    assert len(_k) == 1, 'todos contra todos: ' + _lg
+    _i, _h, _d = _t['r_f'][_k[0]]
+    _t['r_f'][_k[0]] = (_i, _h, _d + _x)
+
 for _t in T.values():
     _t['r_f'] = [(i, h[:1].upper() + h[1:], x) for i, h, x in _t['r_f']]
 
