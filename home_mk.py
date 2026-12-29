@@ -37,7 +37,7 @@ def block(t, lg):
 <h3 class="modes-h">{t['r_mh']}</h3>
 <div class="modes">{feats(t['r_m'])}</div>
 {feats(t['r_f'])}
-{shots(('ron-inicio', t['r_a1']), ('ron-tres', t['r_a4']), ('ron-rapido', t['r_aq']), ('ron-verdad', t['r_a3']), ('ron-ojo', t['r_a2']))}
+{shots(('ron-inicio', t['r_a1']), ('ron-tres', t['r_a4']), ('ron-cuantos', t['r_aq']), ('ron-verdad', t['r_a3']), ('ron-ojo', t['r_a2']))}
 <h3>{t['r_gh']}</h3>
 {groups(t['r_gg'])}
 <p class="note">{t['r_n']}</p>
@@ -519,6 +519,33 @@ for _lg, _x in CON642.items():
     assert len(_k) == 1, 'todos contra todos: ' + _lg
     _i, _h, _d = _t['r_m'][_k[0]]
     _t['r_m'][_k[0]] = (_i, _h, _d + _x)
+
+# 6.44: entrada única (RON-088). El modo rápido y «Personalizado» ya no existen: su apartado pasa a ser el Inicio nuevo, primero en la lista como «Nuevo:», y
+# «Disimula en la mesa» deja de anunciarse como nuevo. «Ayúdame a elegir» (tres preguntas) son ahora los planes. Imagen nueva: «¿Cuántos sois?» (ron-cuantos-*), en lugar de ron-rapido-*.
+NEW644 = {
+ 'es': ('Nuevo: decid cuántos sois y a jugar', 'Tocad cuántos sois y lo que os apetece (reír, picaros, charlar…), y ya tenéis juego. También podéis elegirlo vosotros o dejar que elija la rueda. Con nombres y un nivel para cada uno, o sin escribir nada.', 'Nuevo: ', 'Primer paso en Rondalia: «¿Cuántos sois?»',
+        ('«Ayúdame a elegir» os propone juegos con tres preguntas rápidas.', 'Tocad un plan y veréis sus juegos.')),
+ 'en': ('New: say how many you are and play', 'Tap how many of you there are and what you’re in the mood for (a laugh, a contest, a chat…), and you’ve got a game. Or choose it yourselves, or let the wheel pick. With names and a level for each person, or without typing a thing.', 'New: ', 'First step in Rondalia: “How many of you are there?”',
+        ('“Help me choose” asks three quick questions and suggests games.', 'Tap a plan and see its games.')),
+ 'fr': ('Nouveau : dites combien vous êtes et jouez', 'Touchez combien vous êtes et ce qui vous tente (rire, se défier, papoter…), et le jeu est trouvé. Vous pouvez aussi le choisir vous-mêmes ou laisser faire la roue. Avec un prénom et un niveau pour chacun, ou sans rien écrire.', 'Nouveau : ', 'Première étape dans Rondalia : « Vous êtes combien ? »',
+        ('« Aide-moi à choisir » pose trois questions rapides et vous propose des jeux.', 'Touchez une idée et voyez ses jeux.')),
+ 'de': ('Neu: Anzahl wählen – und los', 'Tippt an, wie viele ihr seid und worauf ihr Lust habt (Lachen, Wettstreit, Plaudern …) – schon habt ihr ein Spiel. Oder ihr wählt es selbst oder lasst das Rad entscheiden. Mit Namen und eigener Stufe für jeden – oder ohne etwas einzugeben.', 'Neu: ', 'Erster Schritt in Rondalia: „Wie viele seid ihr?“',
+        ('„Hilf mir wählen“ stellt drei kurze Fragen und schlägt Spiele vor.', 'Tippt auf eine Idee und seht ihre Spiele.')),
+ 'pt': ('Novo: digam quantos são e a jogar', 'Toquem em quantos são e no que vos apetece (rir, ir ao despique, conversar…) e já têm jogo. Também o podem escolher vocês ou deixar que a roda escolha. Com nomes e um nível para cada um, ou sem escrever nada.', 'Novo: ', 'Primeiro passo na Rondalia: «Quantos são?»',
+        ('«Ajuda-me a escolher» faz três perguntas rápidas e propõe jogos.', 'Toquem num plano e vejam os seus jogos.')),
+}
+for _lg, (_h, _d, _new, _alt, _wz) in NEW644.items():
+    _t = T[_lg]
+    assert _t['r_f'][0][1].startswith(_new), 'sin «Nuevo» anterior: ' + _lg
+    _r = [(i, (h[len(_new):] if n == 0 else h), x) for n, (i, h, x) in enumerate(_t['r_f'])]
+    _k = [n for n, (i, h, x) in enumerate(_r) if x == QUICK627[_lg][1]]
+    assert len(_k) == 1, 'modo rápido: ' + _lg
+    del _r[_k[0]]
+    _n = [n for n, (i, h, x) in enumerate(_r) if _wz[0] in x]
+    assert len(_n) == 1, 'asistente: ' + _lg
+    _i, _h2, _x = _r[_n[0]]; _r[_n[0]] = (_i, _h2, _x.replace(*_wz))
+    _t['r_f'] = [('🚪', _h, _d)] + _r
+    _t['r_aq'] = _alt
 
 for _t in T.values():
     _t['r_f'] = [(i, h[:1].upper() + h[1:], x) for i, h, x in _t['r_f']]
