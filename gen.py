@@ -26,7 +26,8 @@ DESC = {'es': 'Rondalia: juegos en grupo para la familia y los amigos, con un so
 SITE = 'https://mjcstudio.com'
 PATHS = {'home': {'es': '/', 'en': '/en/', 'fr': '/fr/', 'de': '/de/', 'pt': '/pt/'},
          'priv': {'es': '/privacidad/', 'en': '/en/privacy/', 'fr': '/fr/confidentialite/', 'de': '/de/datenschutz/', 'pt': '/pt/privacidade/'},
-         'sup': {'es': '/soporte/', 'en': '/en/support/', 'fr': '/fr/assistance/', 'de': '/de/support/', 'pt': '/pt/apoio/'}}
+         'sup': {'es': '/soporte/', 'en': '/en/support/', 'fr': '/fr/assistance/', 'de': '/de/support/', 'pt': '/pt/apoio/'},
+         'ron': {l: ('/rondalia/' if l == 'es' else f'/{l}/rondalia/') for l in ('es', 'en', 'fr', 'de', 'pt')}}  # WEB-016: página propia de Rondalia
 URLS = {k: SITE + v['es'] for k, v in PATHS.items()}  # español (x-default)
 HTML_LANG = {'es': 'es', 'en': 'en', 'fr': 'fr', 'de': 'de', 'pt': 'pt-PT'}
 OG_LOCALE = {'es': 'es_ES', 'en': 'en_US', 'fr': 'fr_FR', 'de': 'de_DE', 'pt': 'pt_PT'}
@@ -49,13 +50,14 @@ def redir_js(key, home=False):
 
 def page(key, lg, body):
     P = PATHS[key]
+    title, desc = (ron.TITLE[lg], ron.DESC[lg]) if key == 'ron' else (TITLES[key][lg], DESC[lg])
     links = [('home', PATHS['home'][lg]), ('priv', PATHS['priv'][lg]), ('sup', PATHS['sup'][lg])]
     menu = ''.join(f'<a href="{h}"{" class=on" if k == key else ""}>{MENU[k][lg]}</a>' for k, h in links)
     langs = ''.join(f'<a href="{P[l]}" hreflang="{l}" lang="{HTML_LANG[l]}" title="{LANG_NAME[l]}" data-set="{l}"'
                     + (' aria-current="true"' if l == lg else '') + f'>{l.upper()}</a>' for l in LANGS)
     alts = ''.join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{P[l]}">\n' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{SITE}{P["es"]}">\n'
     url = SITE + P[lg]
-    ogt = (OG_HOME if lg == 'es' else 'MJCStudio · ' + T[lg]['h1']) if key == 'home' else TITLES[key][lg]
+    ogt = (OG_HOME if lg == 'es' else 'MJCStudio · ' + T[lg]['h1']) if key == 'home' else title
     oglocs = f'<meta property="og:locale" content="{OG_LOCALE[lg]}">' + ''.join(f'<meta property="og:locale:alternate" content="{OG_LOCALE[l]}">' for l in LANGS if l != lg)
     head_js = redir_js(key, key == 'home') + '\n' if lg == 'es' else ''
     foot = {'es': '© 2026 MJCStudio · Desarrollador independiente · España',
@@ -69,19 +71,19 @@ def page(key, lg, body):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-{head_js}<title>{TITLES[key][lg]}</title>
-<meta name="description" content="{DESC[lg]}">
+{head_js}<title>{title}</title>
+<meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
 {alts}<meta property="og:type" content="website">
 <meta property="og:site_name" content="MJCStudio">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{ogt}">
-<meta property="og:description" content="{DESC[lg]}">
+<meta property="og:description" content="{desc}">
 {oglocs}
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/site.css">
-</head>
+{ron.jsonld(lg, url, SITE) if key == "ron" else ""}</head>
 <body>
 <header><div class="wrap" style="max-width:860px;margin:0 auto">
 <a class="logo" href="{PATHS['home'][lg]}"><img src="/img/mjcstudio.png" alt="MJCStudio" height="64"></a>
@@ -332,7 +334,8 @@ Lexpedition: <a class="mail" href="mailto:lexpedition@mjcstudio.com">lexpedition
 
 import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from home_mk import home, T
-CONTENT = {'home': home, 'priv': priv, 'sup': sup}
+import rondalia_mk as ron
+CONTENT = {'home': home, 'priv': priv, 'sup': sup, 'ron': {l: ron.body(l) for l in LANGS}}
 for key, content in CONTENT.items():
     for lg in LANGS:
         body = content[lg].replace('src="img/', 'src="/img/').replace('href="../privacidad/"', f'href="{PATHS["priv"][lg]}"')

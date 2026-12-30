@@ -40,6 +40,7 @@ def block(t, lg):
 {shots(('ron-inicio', t['r_a1']), ('ron-tres', t['r_a4']), ('ron-cuantos', t['r_aq']), ('ron-verdad', t['r_a3']), ('ron-ojo', t['r_a2']))}
 <h3>{t['r_gh']}</h3>
 {groups(t['r_gg'])}
+<div class="cta"><a class="btn ghost more" href="{MORE[lg][0]}">{MORE[lg][1]}</a></div>
 <p class="note">{t['r_n']}</p>
 <p class="note">{ROTA} {ORIGIN[lg]}</p>
 <p class="note">{FOLLOW[lg]['r']} <a href="https://x.com/Rondalia" rel="noopener">𝕏 @Rondalia</a> · <a href="https://www.instagram.com/rondalia.app/" rel="noopener">📷 rondalia.app</a> · <a href="https://www.tiktok.com/@rondalia.app" rel="noopener">🎵 TikTok rondalia.app</a></p>
@@ -549,5 +550,15 @@ for _lg, (_h, _d, _new, _alt, _wz) in NEW644.items():
 
 for _t in T.values():
     _t['r_f'] = [(i, h[:1].upper() + h[1:], x) for i, h, x in _t['r_f']]
+
+# WEB-016 (30/12/2026): la cifra exacta (24) en la portada y enlace a la página propia de Rondalia
+JUEGOS24 = {'es': ('Más de 20 juegos', '24 juegos'), 'en': ('More than 20 games', '24 games'), 'fr': ('Plus de 20 jeux', '24 jeux'),
+            'de': ('Über 20 Spiele', '24 Spiele'), 'pt': ('Mais de 20 jogos', '24 jogos')}
+for _lg, (_a, _b) in JUEGOS24.items():
+    _t = T[_lg]
+    assert sum(h.startswith(_a) for i, h, x in _t['r_f']) == 1, 'cifra de juegos: ' + _lg
+    _t['r_f'] = [(i, h.replace(_a, _b), x) for i, h, x in _t['r_f']]
+MORE = {'es': ('/rondalia/', 'Los 24 juegos, uno a uno →'), 'en': ('/en/rondalia/', 'All 24 games, one by one →'), 'fr': ('/fr/rondalia/', 'Les 24 jeux, un par un →'),
+        'de': ('/de/rondalia/', 'Alle 24 Spiele im Einzelnen →'), 'pt': ('/pt/rondalia/', 'Os 24 jogos, um a um →')}
 
 home = {l: block(T[l], l) for l in T}

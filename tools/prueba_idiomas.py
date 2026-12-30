@@ -3,7 +3,7 @@
 Uso:  (cd docs && python3 -m http.server 8000) y, en otra terminal,
       python3 tools/prueba_idiomas.py [http://localhost:8000] [--viejo http://localhost:8001]
 Con --viejo (la web anterior servida en otro puerto) compara además el texto visible de cada página e idioma.
-Comprueba: anchos 320/360/390/820/1280 en las 15 páginas (sin desbordes ni errores de consola), lang,
+Comprueba: anchos 320/360/390/820/1280 en las 20 páginas (sin desbordes ni errores de consola), lang,
 canonical = propia URL, hreflang recíproco y x-default, selector de 44 px, enlaces internos (200),
 tiendas por país, sitemap, redirecciones de los enlaces antiguos sin bucles y el aviso de idioma.
 """
@@ -19,7 +19,8 @@ SITE = 'https://mjcstudio.com'
 LANGS = ['es', 'en', 'fr', 'de', 'pt']
 PATHS = {'home': {'es': '/', 'en': '/en/', 'fr': '/fr/', 'de': '/de/', 'pt': '/pt/'},
          'priv': {'es': '/privacidad/', 'en': '/en/privacy/', 'fr': '/fr/confidentialite/', 'de': '/de/datenschutz/', 'pt': '/pt/privacidade/'},
-         'sup': {'es': '/soporte/', 'en': '/en/support/', 'fr': '/fr/assistance/', 'de': '/de/support/', 'pt': '/pt/apoio/'}}
+         'sup': {'es': '/soporte/', 'en': '/en/support/', 'fr': '/fr/assistance/', 'de': '/de/support/', 'pt': '/pt/apoio/'},
+         'ron': {'es': '/rondalia/', 'en': '/en/rondalia/', 'fr': '/fr/rondalia/', 'de': '/de/rondalia/', 'pt': '/pt/rondalia/'}}
 OLDP = {'home': '/', 'priv': '/privacidad/', 'sup': '/soporte/'}
 HL = {'es': 'es', 'en': 'en', 'fr': 'fr', 'de': 'de', 'pt': 'pt-PT'}
 CC = {'es': 'es', 'en': 'us', 'fr': 'fr', 'de': 'de', 'pt': 'pt'}
@@ -87,9 +88,26 @@ with sync_playwright() as pw:
                 if key == 'home':
                     ok(len(info['play']) == 4 and all(f'hl={HL[lg]}' in u for u in info['play']), f'{tag}: Google Play {info["play"]}')
                     ok(len(info['apple']) == 4 and all(f'apps.apple.com/{CC[lg]}/' in u for u in info['apple']), f'{tag}: App Store {info["apple"]}')
+                if key == 'ron':  # WEB-016: página propia de Rondalia
+                    r = pg.evaluate('''() => ({n: document.querySelectorAll('.glist li').length, q: document.querySelectorAll('.faq h3').length,
+                        ld: JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent),
+                        txt: document.querySelector('main').innerText, btn: [...document.querySelectorAll('.rpage .btn')].map(b => b.getBoundingClientRect().height),
+                        img: [...document.querySelectorAll('main img')].filter(i => { i.loading = 'eager'; return true }).map(i => i.getAttribute('src'))})''')
+                    ok(r['n'] == 24 and r['q'] == 5, f'{tag}: {r["n"]} juegos, {r["q"]} preguntas')
+                    ok(r['ld']['@type'] == 'MobileApplication' and r['ld']['url'] == SITE + P[lg] and 'aggregateRating' not in r['ld'], f'{tag}: datos estructurados')
+                    ok(not re.search('(?i)impostor|gratis|gratuit|kostenlos|grátis|para siempre|\\bfree\\b(?!-for-all)', r['txt']), f'{tag}: palabra que no debe salir')
+                    ok(all(h >= 44 for h in r['btn']) and len(r['btn']) == 4, f'{tag}: botones < 44 px {r["btn"]}')
+                    ok(all(status(x) == 200 for x in r['img']), f'{tag}: imagen que falta {r["img"]}')
+                    ok(len(info['play']) == 2 and all(f'hl={HL[lg]}' in u for u in info['play']), f'{tag}: Google Play {info["play"]}')
+                    ok(len(info['apple']) == 2 and all(f'apps.apple.com/{CC[lg]}/' in u for u in info['apple']), f'{tag}: App Store {info["apple"]}')
+                    ok(len(info['title']) <= 70 and len(info['desc']) <= 160, f'{tag}: título {len(info["title"])} o descripción {len(info["desc"])} largos')
+                if key == 'home':
+                    ok(P[lg] != '' and PATHS['ron'][lg] in info['links'], f'{tag}: la portada no enlaza la página de Rondalia')
+                    t = pg.evaluate('document.querySelector("main").innerText')
+                    ok(not re.search(r'(Más de|More than|Plus de|Über|Mais de) 20\b', t) and re.search('24 (juegos|games|jeux|Spiele|jogos)', t), f'{tag}: cifra de juegos')
                 ok(len(info['title']) > 10 and len(info['desc']) > 50, f'{tag}: título o descripción vacíos')
                 ctx.close()
-                if OLD:  # mismo texto visible que la web anterior en ese idioma
+                if OLD and key in OLDP:  # mismo texto visible que la web anterior en ese idioma
                     c2 = br.new_context(viewport={'width': 360, 'height': 800}); a = c2.new_page()
                     a.goto(OLD + OLDP[key] + '?lang=' + lg); a.wait_for_load_state('load')
                     t_old = a.evaluate('document.querySelector("main").innerText')
