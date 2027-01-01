@@ -8,14 +8,14 @@ MENU = {'home': {'es': 'Inicio', 'en': 'Home', 'fr': 'Accueil', 'de': 'Start', '
         'priv': {'es': 'Privacidad', 'en': 'Privacy', 'fr': 'Confidentialité', 'de': 'Datenschutz', 'pt': 'Privacidade'},
         'sup': {'es': 'Soporte', 'en': 'Support', 'fr': 'Assistance', 'de': 'Support', 'pt': 'Apoio'}}
 # 17/12/2026 (SEO): el título lleva lo que se busca (marcas y «juegos en grupo», como el nombre en las tiendas); el titular de la portada va en OG (vista previa al compartir)
-TITLES = {'home': {'es': 'Rondalia: juegos en grupo · Lexpedition: vocabulario de idiomas · MJCStudio', 'en': 'Rondalia: group party games · Lexpedition: language vocabulary · MJCStudio',
-                   'fr': 'Rondalia : jeux en groupe · Lexpedition : vocabulaire de langues · MJCStudio', 'de': 'Rondalia: Gruppenspiele · Lexpedition: Wortschatz für Sprachprüfungen · MJCStudio', 'pt': 'Rondalia: jogos em grupo · Lexpedition: vocabulário de línguas · MJCStudio'},
+TITLES = {'home': {'es': 'Rondalia: juegos en grupo · Lexpedition: vocabulario para exámenes de idiomas · MJCStudio', 'en': 'Rondalia: group party games · Lexpedition: vocabulary for language exams · MJCStudio',
+                   'fr': 'Rondalia : jeux en groupe · Lexpedition : vocabulaire pour les examens de langues · MJCStudio', 'de': 'Rondalia: Gruppenspiele · Lexpedition: Wortschatz für Sprachprüfungen · MJCStudio', 'pt': 'Rondalia: jogos em grupo · Lexpedition: vocabulário para exames de línguas · MJCStudio'},
           'priv': {'es': 'Política de privacidad · MJCStudio', 'en': 'Privacy policy · MJCStudio',
                    'fr': 'Politique de confidentialité · MJCStudio', 'de': 'Datenschutzerklärung · MJCStudio', 'pt': 'Política de privacidade · MJCStudio'},
           'sup': {'es': 'Soporte · MJCStudio', 'en': 'Support · MJCStudio', 'fr': 'Assistance · MJCStudio', 'de': 'Support · MJCStudio', 'pt': 'Apoio · MJCStudio'}}
 
 
-OG_HOME = 'MJCStudio · Juega con los tuyos. Aprende idiomas.'
+OG_HOME = 'MJCStudio · Juega con los tuyos. Prepara tus exámenes de idiomas.'
 DESC = {'es': 'Rondalia: juegos en grupo para la familia y los amigos, con un solo móvil y sin internet. Lexpedition: vocabulario de inglés, alemán, francés y español, del A1 al C2. Sin anuncios.',
         'en': 'Rondalia: group party games for family and friends, on just one phone, no internet needed. Lexpedition: English, German, French and Spanish vocabulary, from A1 to C2. No ads.',
         'fr': 'Rondalia : des jeux en groupe pour la famille et les amis, avec un seul téléphone et sans internet. Lexpedition : vocabulaire d’anglais, d’allemand, de français et d’espagnol, du A1 au C2. Sans pub.',

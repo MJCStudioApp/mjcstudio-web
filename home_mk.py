@@ -111,7 +111,7 @@ STORE = {
 
 T = {}
 T['es'] = dict(
- h1='Juega con los tuyos. Aprende idiomas.',
+ h1='Juega con los tuyos. Prepara tus exámenes de idiomas.',
  lead='Dos apps para el móvil y la tableta: sin anuncios, sin cuentas y sin internet.',
  h_r='Una ronda de juegos para la sobremesa: en familia, con amigos o tú solo, con un solo móvil.', h_l='El vocabulario que más cuesta de tu examen de idiomas, con cinco minutos al día.',
  ab_h='Quiénes somos',
@@ -153,7 +153,7 @@ T['es'] = dict(
  c=['Sin anuncios.', 'Sin cuentas ni registro.', 'Funcionan sin conexión: sin datos móviles ni cobertura.', 'Para móvil y tableta: Android, iPhone y iPad.', 'No recogemos datos personales: todo se guarda en tu dispositivo.', 'Aptas para menores: compras y enlaces protegidos con una pregunta para adultos.', 'Sin suscripciones: el contenido extra es opcional y se paga una sola vez.'],
  mail='¿Dudas o ideas? Escríbenos a')
 T['en'] = dict(
- h1='Play together. Learn languages.',
+ h1='Play together. Prepare for your language exams.',
  lead='Two apps for phone and tablet: no ads, no accounts and no internet needed.',
  h_r='A round of games for the table: with family, with friends or on your own, on just one phone.', h_l='The trickiest vocabulary for your language exam, in five minutes a day.',
  ab_h='Who we are',
@@ -195,7 +195,7 @@ T['en'] = dict(
  c=['No ads.', 'No accounts or sign-up.', 'They work offline: no mobile data or signal needed.', 'For phones and tablets: Android, iPhone and iPad.', "We don't collect personal data: everything stays on your device.", 'Child-friendly: purchases and links are protected by a question for adults.', 'No subscriptions: extra content is optional and paid for once.'],
  mail='Questions or ideas? Write to')
 T['fr'] = dict(
- h1='Joue avec tes proches. Apprends des langues.',
+ h1='Joue avec tes proches. Prépare tes examens de langues.',
  lead='Deux applis pour téléphone et tablette : sans pub, sans compte et sans internet.',
  h_r='Une ronde de jeux pour la table : en famille, entre amis ou en solo, avec un seul téléphone.', h_l='Le vocabulaire le plus difficile de ton examen de langue, en cinq minutes par jour.',
  ab_h='Qui sommes-nous ?',
@@ -237,7 +237,7 @@ T['fr'] = dict(
  c=['Pas de publicité.', 'Pas de compte ni d\'inscription.', 'Elles fonctionnent hors connexion : ni données mobiles ni réseau.', 'Pour téléphone et tablette : Android, iPhone et iPad.', 'Aucune donnée personnelle collectée : tout reste sur ton appareil.', 'Adapté aux enfants : achats et liens protégés par une question pour adultes.', 'Sans abonnement : le contenu en plus est facultatif et se paie une seule fois.'],
  mail='Une question, une idée ? Écris-nous à')
 T['de'] = dict(
- h1='Zusammen spielen. Sprachen lernen.',
+ h1='Zusammen spielen. Für Sprachprüfungen lernen.',
  lead='Zwei Apps für Handy und Tablet: ohne Werbung, ohne Konto und ohne Internet.',
  h_r='Eine Runde Spiele für den Tisch: mit der Familie, mit Freunden oder allein – mit nur einem Handy.', h_l='Der schwierigste Wortschatz für deine Sprachprüfung, in fünf Minuten am Tag.',
  ab_h='Wer wir sind',
@@ -280,7 +280,7 @@ T['de'] = dict(
  mail='Fragen oder Ideen? Schreib uns an')
 
 T['pt'] = dict(
- h1='Joga com os teus. Aprende línguas.',
+ h1='Joga com os teus. Prepara os teus exames de línguas.',
  lead='Duas apps para telemóvel e tablet: sem anúncios, sem contas e sem internet.',
  h_r='Uma ronda de jogos para a mesa: em família, com amigos ou sozinho, com um só telemóvel.', h_l='O vocabulário mais difícil do teu exame de línguas, em cinco minutos por dia.',
  ab_h='Quem somos',
